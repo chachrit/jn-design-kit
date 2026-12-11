@@ -1,0 +1,170 @@
+# CHANGELOG — Webportal Design Kit
+
+## 1.3 — 9 ธ.ค. 2569
+ตาม feedback **"Feedback ต่อ Webportal Design Kit — รอบที่ 3"** ในไฟล์ `KIT-FEEDBACK-2569-12-09.md` ข้อ #41, #43–59 (#42 ผู้เสนอถอนแล้ว · ส่วนที่ 0 ของไฟล์ = ข้อค้างรอบ 2 #31–40 ซึ่งแก้แล้วใน 1.2)
+ทีม Webportal ตอบคำถาม 3 ข้อท้ายไฟล์: **รับ** หลัก "ล็อกหน้าตา ปล่อยวิธีทำ" · **ได้** sidebar หลาย group · **แยก** DESIGN.md
+
+**ส่วนที่ 1 — ไฟล์ 🔒 ไม่มีช่องตั้งค่า**
+- #41 sidebar ระบบลูกมีหลาย group ได้ — `php/layout/sidebar.php` รับ `$app_menu` แบบมี `items` (แบบเดิมใช้ได้เหมือนเดิม) group ที่มีหน้าปัจจุบันเปิดอยู่ ไม่มีเลยเปิด group แรก `'open' => true` บังคับเปิด · DESIGN.md 3.0c
+
+**ส่วนที่ 2 — กฎที่แน่นเกินไป** (หลัก "ล็อกผลลัพธ์ที่ตาเห็น ปล่อยวิธีทำ" ใน DESIGN.md 0.1)
+- #43 Date range — 🔒 หน้าตา / 🎛 จำนวน + ชื่อ preset (≤ 5) และช่องวันที่ 1 หรือ 2 ช่อง · DESIGN.md 4.17
+- #44 Motion — หัวข้อใหม่ DESIGN.md 2.6 (มีหน้าที่, ≤ 600ms, ครั้งเดียว, เคารพ reduced motion ทั้ง CSS และ JS) · `portal-ui.js` เพิ่ม `portalReducedMotion()`, `countUp()` และปิด animation ของ Chart.js ให้เอง
+- #45 Skeleton — บนพื้น content ใช้ `bg-neutral-200` (ข้อเสนอ `bg-neutral-200/70` ไม่มีใน `tailwind.css`), ความกว้างเลือกได้ · DESIGN.md 4.19
+- #46 inline `style` สำหรับค่าที่มาจากข้อมูลทำได้ (สีต้องมาจาก token) · DESIGN.md 0.2 กฎ 5
+- #47 JS utility ที่ไม่มี style (SortableJS, SheetJS ฯลฯ) ใช้ได้ ห้ามเฉพาะ library ที่มี style / ธีมของตัวเอง · DESIGN.md 0.2 กฎ 1, 1.2, 4.21 · AI-RULES ข้อ 5
+- #48 กราฟหมวดเยอะ / มีลำดับ ใช้ไล่เฉดสีเดียวจาก `--s1` + ฟังก์ชัน `ramp()` · DESIGN.md 4.13
+- #49 บันทึก `DESIGN.<ระบบ>.md` เฉพาะ component ที่ใช้ซ้ำหรือ pattern ใหม่ Tailwind utility ทั่วไปใช้ได้เลย · DESIGN.md 0.1 · AI-RULES ข้อ 4
+
+**ส่วนที่ 3 — component ที่ขาด**
+- #50 🐛 zone heading ซ่อนด้วย `hidden` ไม่หาย — ย้าย `flex` ไปที่ `<span>` ข้างใน (DESIGN.md 4.20, `examples/dashboard.html`) + กฎใหม่ DESIGN.md 0.2 กฎ 15 + `portal.css` บังคับ `[hidden]` ให้ซ่อนเสมอ
+- #51 `.chart-scope` เพิ่มสีสถานะของกราฟ `--ok` `--warn` `--bad` `--info` (light + dark) · DESIGN.md 4.13
+- #52 Progress bar เกิน 100% + แบบหลายท่อน · DESIGN.md 4.15
+- #53 การ์ดที่คลิกได้ (ใหม่) · DESIGN.md 4.22
+- #54 ตัวกรองแบบ modal + ชิปตัวกรองที่เลือก (ใหม่) · DESIGN.md 4.23
+- #55 ส่วนพับ/กาง `<details>` (ใหม่) + `portal.css` ซ่อนลูกศรเดิมของ Safari · DESIGN.md 4.24
+
+**ส่วนที่ 4 — โครงเอกสาร**
+- #56 แยก `DESIGN.md` (กฎกลาง 1,016 บรรทัด จากเดิม 1,127) + `DESIGN.webportal.md` ใหม่ (ข้อ 3.0, markup + JS ของ sidebar 3.1, ส่วนเฉพาะ portal ของ header 3.1b, script 4.9 / 4.10 สำหรับหน้าที่ยังไม่โหลด `portal-ui.js`, ผลตรวจข้อ 9) เลขข้อตรงกัน DESIGN.md เหลือข้อความ "➡️ ย้ายไป" ไว้ที่ข้อเดิม
+- #57 ป้าย 🔒 / 🧩 / 🎛 ที่หัวข้อทุกข้อใน 2–4 หัวข้อที่ผสมมีบรรทัด "🔒 ล็อก: … · 🎛 เลือกได้: …"
+- #58 DESIGN.md 10.1 ง. ขั้นสุดท้าย "เปิด preflight กลับแล้วไล่ลบ `!`" (กับดัก ก.–ค. มีตั้งแต่ 1.2) เปลี่ยนชื่อ 10.1 เป็น "กับดักที่เจอบ่อยระหว่างย้าย"
+- #59 README "อัปเดตเป็นเวอร์ชันใหม่" แยกรายชื่อไฟล์ที่เขียนทับได้ / รวมเอง / ห้ามทับ · ไฟล์ feedback ของระบบลูกเก็บที่ `docs/kit-feedback/` · DESIGN.md 11, 12
+
+**อื่นๆ**
+- DESIGN.md 5 (Page patterns) และ 8 (Checklist) เพิ่มรายการตาม component / กฎใหม่
+- `tailwind/tailwind.config.js` เพิ่ม `../DESIGN.webportal.md` ใน `content` ไม่อย่างนั้นถ้า build ใหม่ class ที่มีแค่ในไฟล์นั้นจะหาย
+- ไม่ได้ build `tailwind.css` ใหม่ (class ใหม่ทุกตัวในเอกสารมีอยู่แล้ว)
+
+**ผลกระทบกับระบบที่ใช้อยู่**
+- `portal.css` `[hidden]` ใช้ `!important` หน้าไหนที่ตั้งใจแสดง element ที่มี attribute `hidden` ด้วย class (ไม่ควรมี) จะถูกซ่อน
+- `$app_menu` แบบเดิมไม่ต้องแก้ · AI ของระบบลูกอ่าน DESIGN.md สั้นลง ส่วนหน้าใน repo webportal ต้องอ่าน `DESIGN.webportal.md` เพิ่ม (AI-RULES ข้อ 1 บอกแล้ว)
+
+**ไฟล์ที่แก้ (ไฟล์ใหม่ 1 + แก้ 18)**
+
+| ไฟล์ | แก้อะไร |
+|---|---|
+| `DESIGN.webportal.md` | **ใหม่** ส่วนที่ย้ายออกจาก DESIGN.md (#56) |
+| `DESIGN.md` | เวอร์ชัน, 0.1 (#49 + หลักการ), 0.2 กฎ 1 / 5 / 14 / 15 ใหม่ (#46 #47 #50), 1.2 (#47), 2.6 ใหม่ (#44), 3.0 / 3.1 / 3.1b / 9 ย้ายออก (#56), 3.0c (#41), 3.2, 4.9 / 4.10 ย้าย script ออก, 4.13 (#48 #51), 4.15 (#52), 4.17 (#43), 4.19 (#45), 4.20 (#50), 4.21 (#47), 4.22–4.24 ใหม่ (#53–55), 5, 8, 10.1 ง. (#58), 11, 12 (#59), ป้ายระดับทุกหัวข้อ (#57) |
+| `php/layout/sidebar.php` | หลาย group (#41) |
+| `php/layout/head.php` | `$kit_version = '1.3'` + เลขเวอร์ชัน |
+| `php/layout/header.php`, `php/layout/footer.php` | เลขเวอร์ชัน |
+| `php/page-example.php` | comment ตัวอย่าง `$app_menu` แบบหลาย group |
+| `assets/js/portal-ui.js` | `portalReducedMotion()`, `countUp()`, ปิด animation Chart.js (#44) + เลขเวอร์ชัน |
+| `assets/css/portal.css` | `--ok` `--warn` `--bad` `--info` (#51), `[hidden]` (#50), `details > summary.list-none` (#55) + เลขเวอร์ชัน |
+| `examples/dashboard.html` | zone heading (#50) + เลขเวอร์ชัน |
+| `AI-RULES.md`, `.github/copilot-instructions.md` | ข้อ 1 (#56 + หลักการ), 2, 4 (#49), 5 (#47) + เลขเวอร์ชัน (สองไฟล์เนื้อหาเหมือนกัน) |
+| `README.md` | ตารางไฟล์, "อัปเดตเป็นเวอร์ชันใหม่" (#59), build CSS, ตรวจแล้ว + เลขเวอร์ชัน |
+| `tailwind/tailwind.config.js` | `content` เพิ่ม `../DESIGN.webportal.md` |
+| `starter.html` | เลขเวอร์ชันใน comment หัวไฟล์ |
+| `webportal/template.php` | comment อ้าง `DESIGN.webportal.md` ข้อ 3.0 |
+| `KIT-FEEDBACK-2569-12-09.md` | กล่องสถานะ + คำตอบ 3 ข้อ, ส่วนที่ 0 สถานะเป็น ✅ v1.2, คอลัมน์ "สถานะ" ส่วนที่ 1–4 |
+| `KIT-FEEDBACK.md` | บรรทัดชี้ไปไฟล์รอบที่ 3 |
+| `CHANGELOG.md` | หัวข้อ 1.3 นี้ |
+
+ไม่ได้แก้: `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/` (ชี้ไป AI-RULES / DESIGN อยู่แล้ว), `assets/css/tailwind.css`
+
+**ทดสอบแล้ว**
+- `php -l` ผ่านทุกไฟล์ใน `php/`, `node --check assets/js/portal-ui.js` ผ่าน
+- render `sidebar.php` จริง 5 กรณี: แบบ 1 group (`/app/`, `/app/list.php`) ทำงานเหมือนเดิม · หลาย group: `/app/sales.php` เปิด group รายงาน, `/app/users.php` เปิด group ตั้งค่า, หน้าที่ไม่อยู่ในเมนูเปิด group แรก · ตัวแปร `$h`, `$m` ของหน้าไม่ถูกทับ
+- `tools/check-classes.py` กับ `DESIGN.md`, `DESIGN.webportal.md`, `examples/dashboard.html`, `php/layout/sidebar.php`, `php/page-example.php` ไม่พบ Tailwind class ที่ขาด (ที่ขึ้น "ไม่พบ" เป็นคำที่ไม่ใช่ class เช่น `th-TH`, `data-keep` เหมือนก่อนแก้)
+- code block ใน `DESIGN.md` / `DESIGN.webportal.md` เปิด–ปิดครบ, ตาราง feedback จำนวนคอลัมน์ครบทุกแถว
+- ยังไม่ได้ทดสอบใน browser: `countUp()`, ส่วนพับ/กาง `<details>` บน Safari
+
+## 1.2 — 9 ธ.ค. 2569
+ตาม feedback **รอบที่ 2 — Feedback ต่อ kit v1.1 (3 ธ.ค. 2569, หลังใช้งานจริงใน all_report)** ใน `KIT-FEEDBACK.md` ข้อ #31–40
+
+**แก้บั๊ก `php/layout/`**
+- #31 เมนูไม่ active เมื่อเปิดด้วย URL โฟลเดอร์ — `sidebar.php` ถือว่า path ที่ลงท้าย `/` (เช่น `/all_report/`) และ href ที่ไม่มี path เป็น `index.php`
+- #32 `$h ??` ชนกับตัวแปรของหน้า — layout ใช้ `$kit_h` ของตัวเอง และเปลี่ยนตัวแปรภายในทั้งหมดเป็น prefix `$kit_` (`$kit_wrap`, `$kit_m`, `$kit_on`, `$kit_is_active` …) หน้าใช้ `$h`, `$m`, `$wrap` ได้ตามปกติ
+
+**เพิ่มตัวแปรใน `php/layout/`** (markup / class ไม่เปลี่ยน)
+- #33 รองรับภาษาอังกฤษ — `$html_lang` (`'th'` / `'en'`) เปลี่ยน `<html lang>` และข้อความของ layout (กลับ Webportal, ออกจากระบบ, เปิด/ปิดเมนู, เมนูหลัก, รหัส) ให้เอง ทับบางคำได้ด้วย `$kit_text`
+- #33 `portal-ui.js` — `confirmDialog()` ใช้ข้อความเริ่มต้นตาม `<html lang>` (Confirm / Cancel เมื่อเป็น `en`)
+- #34 `$extra_head` — ใส่ `<link>` / `<meta>` เพิ่มใน `<head>` (เช่น Font Awesome ช่วง migrate)
+- #35 cache-busting — `tailwind.css`, `portal.css`, `app.css`, `portal-ui.js` ต่อท้าย `?v=<filemtime>` ให้เอง (คำนวณ path จาก `$asset_base` หรือกำหนด `$asset_dir` เอง หาไฟล์ไม่เจอใช้เลขเวอร์ชัน kit)
+
+**DESIGN.md**
+- #36 ข้อ 10.1 ก. ผลข้างเคียงของ `preflight: false` (เส้น `border` หาย, ปุ่มพื้นเทา) + snippet reset ด้วย `:where()` สำหรับ `app.css`
+- #37 ข้อ 10.1 ข. ตัวที่ scroll เปลี่ยนจาก `window` เป็น `<main>` (`window.scroll`, `html { overflow-x: hidden }` เลิกทำงาน)
+- #38 ข้อ 10.1 ค. เลิก `important: true` แล้ว utility แพ้ CSS เดิม + วิธีแก้
+- #39 ข้อ 3.1b เมนูขวาของ header เป็น 🎛 ตรงกับข้อ 0.1 / `$header_right` (ปุ่ม action ของหน้ายังอยู่ที่ page heading)
+- #40 ข้อ 4.17 Date range "กำหนดเอง" ใช้ช่องวันที่ช่องเดียวได้เมื่อระบบเลือกวันเดียว
+- ข้อ 3.0b อธิบายตัวแปรใหม่, cache-busting, กฎ prefix `$kit_`, การหาเมนู active
+
+**อื่นๆ**
+- เลขเวอร์ชัน 1.2 ที่หัว `DESIGN.md`, `portal.css`, `portal-ui.js`, `php/layout/*.php`, `AI-RULES.md`, `.github/copilot-instructions.md`, `README.md`, `starter.html`, `examples/dashboard.html`
+- `php/page-example.php` แสดงตัวแปรเสริมใหม่
+- `KIT-FEEDBACK.md` ใส่สถานะของแต่ละข้อ
+
+**ไฟล์ที่แก้ (15 ไฟล์ ไม่มีไฟล์ใหม่ / ลบ)**
+
+| ไฟล์ | แก้อะไร |
+|---|---|
+| `php/layout/head.php` | เขียนใหม่: `$kit_h`, `$html_lang`, `$kit_text`, `$extra_head`, `$asset_dir`, `?v=` cache-busting (#32–35) |
+| `php/layout/sidebar.php` | หาเมนู active ใหม่ (URL ลงท้าย `/` = `index.php`) (#31), ตัวแปรภายใน `$kit_` (#32), ข้อความจาก `$kit_text` (#33) |
+| `php/layout/header.php` | ตัวแปรภายใน `$kit_` (#32), aria-label จาก `$kit_text` (#33), comment `$header_right` (#39) |
+| `php/layout/footer.php` | ใช้ `$kit_h` (#32), โหลด `portal-ui.js` แบบมี `?v=` (#35) |
+| `php/page-example.php` | comment ตัวอย่างตัวแปรเสริมใหม่ |
+| `assets/js/portal-ui.js` | `confirmDialog()` ข้อความเริ่มต้นตาม `<html lang>` (#33) + เลขเวอร์ชัน |
+| `assets/css/portal.css` | เลขเวอร์ชันที่หัวไฟล์เท่านั้น (เนื้อ CSS ไม่เปลี่ยน) |
+| `DESIGN.md` | เลขเวอร์ชัน, ข้อ 3.0b, 3.1b (#39), 4.17 (#40), ข้อ 10.1 ใหม่ (#36–38) |
+| `CHANGELOG.md` | หัวข้อ 1.2 นี้ |
+| `KIT-FEEDBACK.md` | กล่องสถานะ + คอลัมน์ "สถานะ" ในตารางรอบที่ 2 |
+| `README.md` | เลขเวอร์ชัน + ผลทดสอบ layout ในหัวข้อ "ตรวจแล้ว" |
+| `AI-RULES.md`, `.github/copilot-instructions.md` | เลขเวอร์ชันในหัวไฟล์ |
+| `starter.html`, `examples/dashboard.html` | เลขเวอร์ชันใน comment หัวไฟล์ |
+
+ไม่ได้แก้: `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/` (ไม่มีเลขเวอร์ชัน), `assets/css/tailwind.css` (ไม่มี class ใหม่ ไม่ต้อง build)
+
+**ทดสอบแล้ว**
+- `php -l` ผ่านทุกไฟล์ใน `php/`
+- render layout จริง: `/all_report/` และ `/all_report/index.php` → เมนูภาพรวม active, `/all_report/list.php?x=1` → เมนูรายการ active
+- หน้าที่ใช้ `$h` เป็นตัวนับ loop ไม่ fatal, ตัวแปร `$m` ของหน้าไม่ถูกทับ
+- `$html_lang = 'en'` → `lang="en"` + ข้อความ layout ภาษาอังกฤษ, ไฟล์ CSS/JS ได้ `?v=<filemtime>`
+- `tools/check-classes.py` กับ `php/layout/*.php`, `php/page-example.php` ไม่พบ class ที่ขาด
+- `node --check assets/js/portal-ui.js` ผ่าน
+
+**ยังไม่ได้ทำ**
+- #19 Shared session / Login ระหว่าง portal กับระบบลูก (รอทีม Webportal กำหนดแนวทาง)
+
+## 1.1 — 3 ธ.ค. 2569
+ตาม feedback จากระบบ all_report (`KIT-FEEDBACK.md`)
+
+**โครงกฎ**
+- แบ่งกฎ 3 ระดับ: 🔒 Locked / 🧩 Extendable / 🎛 Configurable (DESIGN.md ข้อ 0.1)
+- เลิก "ห้าม `<style>`" → CSS เพิ่มได้ 1 ไฟล์ต่อระบบ `assets/css/app.css` (prefix `app-`)
+- Dark mode ไม่บังคับจนกว่า portal มีปุ่มสลับ
+- ใช้สีตาม portal (ยังไม่ใช้สี Brand Guide)
+
+**ไฟล์ใหม่**
+- `assets/css/portal.css` — CSS กลาง (เดิมต้อง copy จากข้อ 3.2 ไปวางเอง)
+- `assets/js/portal-ui.js` — sidebar, modal, `confirmDialog()`, `showToast()` (สร้าง markup confirm ให้เอง)
+- `php/layout/{head,sidebar,header,footer}.php` + `php/page-example.php` — layout สำหรับระบบลูกที่เป็น PHP
+- `examples/dashboard.html` — ตัวอย่าง component แดชบอร์ดครบชุด
+
+**อ่านง่ายขึ้น (accessibility)**
+- ข้อความรอง `/50` `/60` → `/70` (contrast ≈ 4.6:1) portal.css ยกค่าให้หน้าเก่าอัตโนมัติ
+- ตัวอักษรเล็กสุด `text-xs` เลิก `text-[9px]` `[10px]` `[11px]` (ยกเว้นตัวเลขแจ้งเตือน)
+- focus ring อัตโนมัติบนปุ่ม/ลิงก์, สถานะต้องมีไอคอน/ข้อความประกอบ, เคารพ `prefers-reduced-motion`
+- `min-width` ของตารางใช้เฉพาะใน `.responsive-table-wrap`
+
+**Component ใหม่ (ข้อ 4.14–4.21)**
+- stat + trend, progress bar, hero card (≤ 1 ใบ/หน้า), date range, tooltip, skeleton, zone heading, รายการจัดลำดับ
+- กราฟ: line, combo, sparkline, มือถือ, สีประจำหมวด, palette ย้ายเข้า portal.css
+
+**หัวข้อใหม่**
+- 2.5 ตัวเลขและวันที่ (ย่อ `ลบ.`, พ.ศ. ทุกระบบ)
+- 3.0c sidebar แบบสั้นของระบบลูก + ปุ่ม "กลับ Webportal" (โลโก้ CorpPortal เป็นของจริง)
+- 10 คู่มือย้ายระบบเดิม (CDN → build, preflight, Font Awesome → Material Symbols)
+- 11 ไฟล์ใน kit, 12 เวอร์ชันและการเสนอแก้
+
+**แก้หลังทดสอบ (AI สร้าง sales.php จาก kit)**
+- `$asset_base` ค่าเริ่มต้น `'.'` + อธิบายให้ชัด, ตัวอย่าง PHP ซ่อนกล่องผู้ใช้เมื่อไม่มีชื่อ
+- เมนูทุกอันของระบบลูก (รวมตั้งค่า) อยู่ใน group เดียว, class ครบของ notice info/success/error
+- เพิ่ม `tools/check-classes.py`, loading state จำเป็นเฉพาะตารางที่โหลดด้วย JS
+
+**ยังไม่ได้ทำ**
+- Login (ยังไม่กำหนด)
+
+## 1.0 — 2 ธ.ค. 2569
+- รุ่นแรก: DESIGN.md, starter.html, tailwind.css, webportal/template.php, ไฟล์ตั้งค่า AI

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!--
+  ตัวอย่างหน้าแดชบอร์ด v1.3 (9 ธ.ค. 2569) — แสดง component ข้อ 4.13–4.20 ของ DESIGN.md
+  ข้อมูลเป็นตัวอย่าง ใช้ดูหน้าตา/copy markup ได้ (layout เหมือน starter.html ทุกอย่าง)
+-->
+<html class="light" lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>แดชบอร์ดยอดขาย - ชื่อระบบ</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="../assets/css/tailwind.css" rel="stylesheet"/>
+<link href="../assets/css/portal.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-primary min-h-screen">
+<div id="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+<div class="flex h-screen overflow-hidden">
+
+<aside id="sidebar-drawer" class="hidden lg:flex lg:static w-72 border-r border-black/5 dark:border-white/10 flex-col h-full lg:h-screen overflow-y-auto">
+  <div class="p-6 flex flex-col gap-8 h-full">
+    <div class="flex items-center gap-3">
+      <div class="bg-primary rounded-lg size-10 flex items-center justify-center text-white"><span class="material-symbols-outlined">corporate_fare</span></div>
+      <div class="flex flex-col">
+        <p class="text-primary dark:text-white text-sm font-bold leading-tight">CorpPortal</p>
+        <p class="text-primary/70 dark:text-white/70 text-xs font-normal">Internal Hub</p>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-1 grow" aria-label="เมนูหลัก">
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary dark:text-white/80 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors" href="https://journalcorp.co.th/webportal/pages/home.php">
+        <span class="material-symbols-outlined">arrow_back</span><span class="text-sm font-medium">กลับ Webportal</span>
+      </a>
+      <div class="my-2 border-t border-black/5 dark:border-white/10"></div>
+      <div>
+        <button type="button" class="flex items-center gap-3 px-3 py-2.5 rounded-lg w-full bg-primary text-white transition-colors" onclick="toggleSubmenu(this)" aria-expanded="true">
+          <span class="material-symbols-outlined">query_stats</span>
+          <span class="text-sm font-medium flex-1 text-left">รายงานยอดขาย</span>
+          <span class="material-symbols-outlined text-sm submenu-icon transition-transform" style="transform:rotate(180deg)">expand_more</span>
+        </button>
+        <div class="ml-8 mt-1 flex flex-col gap-1">
+          <a class="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-white font-semibold transition-colors text-xs" href="#" aria-current="page">
+            <span class="material-symbols-outlined text-sm">dashboard</span><span>ภาพรวม</span>
+          </a>
+          <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-primary dark:text-white/70 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors text-xs" href="../starter.html">
+            <span class="material-symbols-outlined text-sm">list</span><span class="font-medium">รายการ</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <button type="button" onclick="closeMobileSidebar()" class="lg:hidden absolute top-4 right-4 size-8 rounded-lg flex items-center justify-center text-primary/70 dark:text-white/70 hover:bg-primary/10 dark:hover:bg-white/10 transition-colors" aria-label="ปิดเมนู">
+      <span class="material-symbols-outlined text-lg">close</span>
+    </button>
+    <div class="flex items-center gap-3 pt-4 border-t border-black/5 dark:border-white/10">
+      <span class="size-9 rounded-full bg-neutral-100 dark:bg-white/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary/70 dark:text-white/70">person</span></span>
+      <div class="flex flex-col min-w-0">
+        <p class="text-primary dark:text-white text-xs font-bold truncate">ชื่อ นามสกุล</p>
+        <p class="text-primary/70 dark:text-white/70 text-xs">รหัส 000000</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="flex-1 flex flex-col overflow-y-auto bg-[#f6f6f7] dark:bg-background-dark">
+<header class="flex items-center justify-between px-4 lg:px-8 py-3 lg:py-4 bg-[#fafafa] dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+  <div class="flex items-center gap-3">
+    <button type="button" onclick="openMobileSidebar()" class="lg:hidden p-2 rounded-lg text-primary dark:text-white hover:bg-primary/10 dark:hover:bg-white/10 transition-colors -ml-1" aria-label="เปิดเมนู">
+      <span class="material-symbols-outlined text-xl">menu</span>
+    </button>
+    <h1 class="text-lg lg:text-2xl font-bold text-neutral-900 dark:text-white truncate max-w-[160px] sm:max-w-none">แดชบอร์ดยอดขาย</h1>
+  </div>
+  <div class="flex items-center gap-2 lg:gap-4"></div>
+</header>
+
+<!-- dashboard หลายกราฟใช้ max-w-screen-2xl ได้ (🎛 Configurable) + chart-scope สำหรับสีกราฟ -->
+<div class="chart-scope p-4 lg:p-8 max-w-screen-2xl mx-auto w-full flex flex-col gap-6">
+
+  <!-- 4.1 Page heading + 4.17 Date range -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h2 class="text-primary dark:text-white text-2xl font-bold flex items-center gap-2"><span class="material-symbols-outlined">query_stats</span>ภาพรวมยอดขาย</h2>
+      <p class="text-primary/70 dark:text-white/70 text-sm mt-1">ข้อมูลถึง 2 ธ.ค. 2569 เวลา 23:59 น.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+      <div class="inline-flex gap-1 p-1 rounded-xl bg-neutral-100 dark:bg-white/5" role="tablist" aria-label="ช่วงเวลา">
+        <button type="button" data-range="today" class="range-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-neutral-500 dark:text-white/50 hover:text-primary dark:hover:text-white">วันนี้</button>
+        <button type="button" data-range="mtd" class="range-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-white dark:bg-neutral-900 text-primary dark:text-white shadow-sm">เดือนนี้</button>
+        <button type="button" data-range="ytd" class="range-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-neutral-500 dark:text-white/50 hover:text-primary dark:hover:text-white">ปีนี้</button>
+        <button type="button" data-range="custom" class="range-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-neutral-500 dark:text-white/50 hover:text-primary dark:hover:text-white">กำหนดเอง</button>
+      </div>
+      <div id="customRange" class="hidden items-center gap-2">
+        <input type="date" aria-label="ตั้งแต่วันที่" class="h-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg px-3 text-sm text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/15 focus:border-neutral-400">
+        <span class="text-primary/70 dark:text-white/70 text-sm">ถึง</span>
+        <input type="date" aria-label="ถึงวันที่" class="h-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg px-3 text-sm text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/15 focus:border-neutral-400">
+      </div>
+      <button type="button" class="h-10 px-4 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm font-semibold text-primary dark:text-white flex items-center gap-2 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
+        <span class="material-symbols-outlined text-lg">download</span>ส่งออก
+      </button>
+    </div>
+  </div>
+
+  <!-- 4.16 Hero card (ไม่เกิน 1 ใบต่อหน้า) -->
+  <div class="rounded-2xl bg-primary text-white p-6 dark:bg-white/10">
+    <div class="flex items-center gap-2 text-sm text-white/70">
+      <span class="material-symbols-outlined text-lg">payments</span>ยอดขายรวม ธ.ค. 69
+      <span class="portal-tip" data-tip="รวม Online + Offline + ฝากขาย หักรับคืนแล้ว ไม่รวม VAT" tabindex="0" aria-label="คำอธิบาย"><span class="material-symbols-outlined text-base">info</span></span>
+    </div>
+    <div class="mt-1 flex flex-wrap items-baseline gap-3">
+      <p class="text-3xl lg:text-4xl font-bold tabular-nums leading-tight">12.5 ลบ.</p>
+      <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white"><span class="material-symbols-outlined text-sm">trending_up</span>8.2%</span>
+      <span class="text-xs text-white/70">เทียบ พ.ย. 69</span>
+    </div>
+    <div class="mt-4 flex items-center gap-3">
+      <div class="flex-1 h-2 rounded-full bg-white/20 overflow-hidden" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="ความคืบหน้าเทียบเป้า">
+        <div class="h-full rounded-full bg-white" style="width:78%"></div>
+      </div>
+      <span class="text-xs font-semibold tabular-nums">78% ของเป้า 16 ลบ.</span>
+    </div>
+  </div>
+
+  <!-- 4.20 Zone heading + 4.14 Stat card + trend -->
+  <section>
+    <h3 class="mb-3 text-sm font-semibold text-primary/70 dark:text-white/70"><span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">storefront</span>แยกตามช่องทาง</span></h3>
+    <div class="stat-grid grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="portal-card rounded-2xl p-4">
+        <p class="text-sm text-primary/70 dark:text-white/70 truncate">Online</p>
+        <p class="mt-1 text-2xl font-bold text-primary dark:text-white tabular-nums leading-tight">5.1 ลบ.</p>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"><span class="material-symbols-outlined text-sm">trending_up</span>12.4%</span>
+          <span class="text-xs text-primary/70 dark:text-white/70">เทียบ พ.ย. 69</span>
+        </div>
+      </div>
+      <div class="portal-card rounded-2xl p-4">
+        <p class="text-sm text-primary/70 dark:text-white/70 truncate">Offline</p>
+        <p class="mt-1 text-2xl font-bold text-primary dark:text-white tabular-nums leading-tight">4.3 ลบ.</p>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-400"><span class="material-symbols-outlined text-sm">trending_down</span>3.1%</span>
+          <span class="text-xs text-primary/70 dark:text-white/70">เทียบ พ.ย. 69</span>
+        </div>
+      </div>
+      <div class="portal-card rounded-2xl p-4">
+        <p class="text-sm text-primary/70 dark:text-white/70 truncate">ฝากขาย</p>
+        <p class="mt-1 text-2xl font-bold text-primary dark:text-white tabular-nums leading-tight">2.8 ลบ.</p>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-600 dark:bg-white/10 dark:text-neutral-300"><span class="material-symbols-outlined text-sm">trending_flat</span>0.0%</span>
+          <span class="text-xs text-primary/70 dark:text-white/70">เทียบ พ.ย. 69</span>
+        </div>
+      </div>
+      <div class="portal-card rounded-2xl p-4">
+        <p class="text-sm text-primary/70 dark:text-white/70 truncate">รับคืน</p>
+        <p class="mt-1 text-2xl font-bold text-primary dark:text-white tabular-nums leading-tight">0.3 ลบ.</p>
+        <!-- 4.15 Progress bar -->
+        <div class="mt-2 flex items-center gap-2">
+          <div class="flex-1 h-2 rounded-full bg-neutral-100 dark:bg-white/10 overflow-hidden" role="progressbar" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100" aria-label="สัดส่วนรับคืนเทียบเพดาน">
+            <div class="h-full rounded-full bg-primary dark:bg-white" style="width:24%"></div>
+          </div>
+          <span class="text-xs font-semibold text-primary dark:text-white tabular-nums">2.4%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.13 กราฟ: line (เทียบปีก่อนเป็นเส้นประ) + combo -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="portal-card rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+        <h3 class="font-bold text-primary dark:text-white flex items-center gap-2"><span class="material-symbols-outlined">show_chart</span>ยอดขายรายวัน</h3>
+      </div>
+      <div class="p-5"><div class="h-72 relative"><canvas id="lineChart" aria-label="กราฟเส้นยอดขายรายวัน" role="img"></canvas></div></div>
+    </div>
+    <div class="portal-card rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+        <h3 class="font-bold text-primary dark:text-white flex items-center gap-2"><span class="material-symbols-outlined">bar_chart</span>ยอดขายรายเดือน + อัตราเติบโต</h3>
+      </div>
+      <div class="p-5"><div class="h-72 relative"><canvas id="comboChart" aria-label="กราฟยอดขายรายเดือนและอัตราเติบโต" role="img"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- ตารางเล็กในการ์ด (ไม่อยู่ใน responsive-table-wrap จึงไม่โดนบังคับกว้าง 600px) + 4.19 Skeleton -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="portal-card rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-neutral-100 dark:border-neutral-800"><h3 class="font-bold text-primary dark:text-white flex items-center gap-2"><span class="material-symbols-outlined">leaderboard</span>สาขายอดสูงสุด</h3></div>
+      <table class="w-full text-sm">
+        <thead><tr class="text-left text-xs font-semibold text-primary/70 dark:text-white/70"><th class="px-5 py-3">สาขา</th><th class="px-5 py-3 text-right">ยอดขาย (บาท)</th></tr></thead>
+        <tbody>
+          <tr class="border-t border-neutral-100 dark:border-neutral-800"><td class="px-5 py-3">เซ็นทรัลเวิลด์</td><td class="px-5 py-3 text-right tabular-nums">1,284,500.00</td></tr>
+          <tr class="border-t border-neutral-100 dark:border-neutral-800"><td class="px-5 py-3">สยามพารากอน</td><td class="px-5 py-3 text-right tabular-nums">1,102,340.00</td></tr>
+          <tr class="border-t border-neutral-100 dark:border-neutral-800"><td class="px-5 py-3">เมกาบางนา</td><td class="px-5 py-3 text-right tabular-nums">986,120.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="portal-card rounded-2xl overflow-hidden" aria-busy="true">
+      <div class="px-5 py-4 border-b border-neutral-100 dark:border-neutral-800"><h3 class="font-bold text-primary dark:text-white flex items-center gap-2"><span class="material-symbols-outlined">inventory_2</span>สินค้าขายดี</h3></div>
+      <div class="p-5 flex flex-col gap-4" aria-label="กำลังโหลด">
+        <div class="flex items-center gap-3"><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 size-10"></div><div class="flex-1 flex flex-col gap-2"><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 h-4 w-32"></div><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 h-3 w-24"></div></div></div>
+        <div class="flex items-center gap-3"><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 size-10"></div><div class="flex-1 flex flex-col gap-2"><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 h-4 w-32"></div><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 h-3 w-24"></div></div></div>
+        <div class="flex items-center gap-3"><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 size-10"></div><div class="flex-1 flex flex-col gap-2"><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 h-4 w-32"></div><div class="animate-pulse rounded-lg bg-neutral-100 dark:bg-white/10 h-3 w-24"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+</div>
+
+<script src="../assets/js/portal-ui.js"></script>
+<script>
+/* ── 4.17 Date range: segmented + ช่องวันที่เมื่อเลือก "กำหนดเอง" ── */
+const ON = ['bg-white','dark:bg-neutral-900','text-primary','dark:text-white','shadow-sm'];
+const OFF = ['text-neutral-500','dark:text-white/50','hover:text-primary','dark:hover:text-white'];
+document.querySelectorAll('.range-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.range-btn').forEach(x => { x.classList.remove(...ON); x.classList.add(...OFF); });
+  b.classList.remove(...OFF); b.classList.add(...ON);
+  const c = document.getElementById('customRange');
+  c.classList.toggle('hidden', b.dataset.range !== 'custom');
+  c.classList.toggle('flex', b.dataset.range === 'custom');
+}));
+
+/* ── 4.13 กราฟ ── */
+const css = v => getComputedStyle(document.querySelector('.chart-scope')).getPropertyValue(v).trim();
+const font = { family: 'Prompt', size: 12 };
+const small = window.innerWidth < 640;
+const mb = v => (v / 1e6).toLocaleString('th-TH', { maximumFractionDigits: 1 }) + ' ลบ.';
+const full = v => v.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' บาท';
+const axisY = { grid: { color: css('--grid') }, border: { display: false }, ticks: { color: css('--ink'), font, maxTicksLimit: small ? 4 : 5, callback: mb } };
+const axisX = { grid: { display: false }, border: { display: false }, ticks: { color: css('--ink'), font, maxTicksLimit: small ? 6 : 12, maxRotation: 0 } };
+const legend = { position: 'bottom', labels: { color: css('--ink'), font, usePointStyle: true, boxWidth: 8 } };
+const tooltip = { callbacks: { label: c => c.dataset.label + ': ' + (c.dataset.yAxisID === 'y2' ? c.parsed.y + '%' : full(c.parsed.y)) } };
+
+const days = Array.from({ length: 30 }, (_, i) => String(i + 1));
+const rnd = (b, s) => days.map((_, i) => Math.round(b + Math.sin(i / 3) * s + Math.random() * s));
+new Chart(document.getElementById('lineChart'), {
+  type: 'line',
+  data: { labels: days, datasets: [
+    { label: 'ธ.ค. 69', data: rnd(400000, 80000), borderColor: css('--s1'), backgroundColor: css('--s1'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: .3 },
+    { label: 'ธ.ค. 68', data: rnd(360000, 60000), borderColor: css('--s5'), backgroundColor: css('--s5'), borderWidth: 2, borderDash: [4, 4], pointRadius: 0, pointHoverRadius: 4, tension: .3 }
+  ] },
+  options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: { x: axisX, y: axisY }, plugins: { legend, tooltip } }
+});
+
+const months = ['ม.ค. 69','ก.พ. 69','มี.ค. 69','เม.ย. 69','พ.ค. 69','มิ.ย. 69','ก.ค. 69','ส.ค. 69','ก.ย. 69','ต.ค. 69','พ.ย. 69','ธ.ค. 69'];
+new Chart(document.getElementById('comboChart'), {
+  data: { labels: months, datasets: [
+    { type: 'line', label: 'เติบโต (%)', data: [3,5,-2,4,6,1,-1,2,7,4,3,8], yAxisID: 'y2', borderColor: css('--s2'), backgroundColor: css('--s2'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, order: 0 },
+    { type: 'bar', label: 'ยอดขาย', data: [9.1,9.4,9.2,9.6,10.2,10.3,10.1,10.4,11.1,11.5,11.6,12.5].map(v => v * 1e6), backgroundColor: css('--s1'), borderRadius: 4, borderSkipped: 'start', maxBarThickness: 36, order: 1 }
+  ] },
+  options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+    scales: { x: axisX, y: axisY, y2: { position: 'right', grid: { display: false }, border: { display: false }, ticks: { color: css('--ink'), font, maxTicksLimit: 5, callback: v => v + '%' } } },
+    plugins: { legend, tooltip } }
+});
+</script>
+</body>
+</html>

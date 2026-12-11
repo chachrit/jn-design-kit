@@ -1,0 +1,5 @@
+# ปรับ line ending อัตโนมัติ: เก็บใน repo เป็น LF, checkout ตามเครื่อง
+* text=auto
+
+# ไฟล์ build แล้ว ไม่ต้องดู diff ทีละบรรทัด
+assets/css/tailwind.css -diff linguist-generated

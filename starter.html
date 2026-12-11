@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!--
+  Webportal Starter v1.3 (9 ธ.ค. 2569) — สำหรับระบบลูกที่แยก repo
+  - copy ไฟล์นี้เป็นหน้าแรก แล้วเติมเนื้อหาในส่วน CONTENT ตาม DESIGN.md ข้อ 4
+  - 🔒 ห้ามแก้: <head>, sidebar, header, ไฟล์ portal.css / portal-ui.js
+  - แก้ได้: ชื่อหน้า, ชื่อระบบ + ไอคอน + เมนูของระบบใน sidebar, ชื่อ/รหัสผู้ใช้
+  - CSS เฉพาะระบบ: assets/css/app.css (ไฟล์เดียว, class prefix app-)
+  - ระบบที่เป็น PHP ใช้ php/layout/*.php แทนการ copy ไฟล์นี้
+  - ตัวอย่างหน้าแดชบอร์ด: examples/dashboard.html
+-->
+<html class="light" lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ชื่อหน้า - ชื่อระบบ</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="assets/css/tailwind.css" rel="stylesheet"/>
+<link href="assets/css/portal.css" rel="stylesheet"/>
+<!-- <link href="assets/css/app.css" rel="stylesheet"/>  CSS เฉพาะระบบ (ถ้ามี) -->
+</head>
+<body class="bg-background-light dark:bg-background-dark text-primary min-h-screen">
+<div id="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+<div class="flex h-screen overflow-hidden">
+
+<!-- ═══════════ SIDEBAR แบบสั้นของระบบลูก (DESIGN.md 3.0c) ═══════════ -->
+<aside id="sidebar-drawer" class="hidden lg:flex lg:static w-72 border-r border-black/5 dark:border-white/10 flex-col h-full lg:h-screen overflow-y-auto">
+  <div class="p-6 flex flex-col gap-8 h-full">
+    <!-- Brand: โลโก้/ชื่อจริงของ Webportal ห้ามเปลี่ยน -->
+    <div class="flex items-center gap-3">
+      <div class="bg-primary rounded-lg size-10 flex items-center justify-center text-white">
+        <span class="material-symbols-outlined">corporate_fare</span>
+      </div>
+      <div class="flex flex-col">
+        <p class="text-primary dark:text-white text-sm font-bold leading-tight">CorpPortal</p>
+        <p class="text-primary/70 dark:text-white/70 text-xs font-normal">Internal Hub</p>
+      </div>
+    </div>
+
+    <nav class="flex flex-col gap-1 grow" aria-label="เมนูหลัก">
+      <!-- กลับ Webportal (ทุกระบบลูกต้องมี อยู่บนสุดเสมอ) -->
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary dark:text-white/80 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors" href="https://journalcorp.co.th/webportal/pages/home.php">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="text-sm font-medium">กลับ Webportal</span>
+      </a>
+      <div class="my-2 border-t border-black/5 dark:border-white/10"></div>
+
+      <!-- เมนูของระบบนี้: group เดียว เปิดไว้เสมอ (bg-primary text-white + submenu flex + ลูกศรหมุน) -->
+      <div>
+        <button type="button" class="flex items-center gap-3 px-3 py-2.5 rounded-lg w-full bg-primary text-white transition-colors" onclick="toggleSubmenu(this)" aria-expanded="true">
+          <span class="material-symbols-outlined">apps</span>
+          <span class="text-sm font-medium flex-1 text-left">ชื่อระบบ</span>
+          <span class="material-symbols-outlined text-sm submenu-icon transition-transform" style="transform:rotate(180deg)">expand_more</span>
+        </button>
+        <div class="ml-8 mt-1 flex flex-col gap-1">
+          <!-- เมนูย่อย active: bg-primary/10 text-primary dark:text-white font-semibold + aria-current="page" -->
+          <a class="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-white font-semibold transition-colors text-xs" href="#" aria-current="page">
+            <span class="material-symbols-outlined text-sm">list</span>
+            <span>รายการ</span>
+          </a>
+          <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-primary dark:text-white/70 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors text-xs" href="examples/dashboard.html">
+            <span class="material-symbols-outlined text-sm">dashboard</span>
+            <span class="font-medium">แดชบอร์ด</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="my-4 border-t border-black/5 dark:border-white/10"></div>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="#logout">
+        <span class="material-symbols-outlined">logout</span>
+        <span class="text-sm font-medium">ออกจากระบบ</span>
+      </a>
+    </nav>
+
+    <button type="button" onclick="closeMobileSidebar()" class="lg:hidden absolute top-4 right-4 size-8 rounded-lg flex items-center justify-center text-primary/70 dark:text-white/70 hover:bg-primary/10 dark:hover:bg-white/10 transition-colors" aria-label="ปิดเมนู">
+      <span class="material-symbols-outlined text-lg">close</span>
+    </button>
+
+    <!-- ผู้ใช้ -->
+    <div class="flex items-center gap-3 pt-4 border-t border-black/5 dark:border-white/10">
+      <span class="size-9 rounded-full bg-neutral-100 dark:bg-white/10 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-primary/70 dark:text-white/70">person</span>
+      </span>
+      <div class="flex flex-col min-w-0">
+        <p class="text-primary dark:text-white text-xs font-bold truncate">ชื่อ นามสกุล</p>
+        <p class="text-primary/70 dark:text-white/70 text-xs">รหัส 000000</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="flex-1 flex flex-col overflow-y-auto bg-[#f6f6f7] dark:bg-background-dark">
+
+<!-- ═══════════ HEADER (DESIGN.md 3.1b) ═══════════ -->
+<header class="flex items-center justify-between px-4 lg:px-8 py-3 lg:py-4 bg-[#fafafa] dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+  <div class="flex items-center gap-3">
+    <button type="button" onclick="openMobileSidebar()" class="lg:hidden p-2 rounded-lg text-primary dark:text-white hover:bg-primary/10 dark:hover:bg-white/10 transition-colors -ml-1" aria-label="เปิดเมนู">
+      <span class="material-symbols-outlined text-xl">menu</span>
+    </button>
+    <h1 class="text-lg lg:text-2xl font-bold text-neutral-900 dark:text-white truncate max-w-[160px] sm:max-w-none">ชื่อหน้า</h1>
+  </div>
+  <div class="flex items-center gap-2 lg:gap-4">
+    <!-- ระบบลูก: ใส่ช่องค้นหา / กระดิ่ง / TH|EN เฉพาะที่ระบบมีจริง ไม่มีก็ลบได้ -->
+  </div>
+</header>
+
+<!-- ═══════════ CONTENT ═══════════ -->
+<div class="p-4 lg:p-8 max-w-7xl mx-auto w-full flex flex-col gap-6">
+
+  <!-- ตัวอย่าง 4.1: Page heading + actions -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h2 class="text-primary dark:text-white text-2xl font-bold flex items-center gap-2"><span class="material-symbols-outlined">description</span>ชื่อหน้า</h2>
+      <p class="text-primary/70 dark:text-white/70 text-sm mt-1">คำอธิบายสั้นๆ ของหน้านี้</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="h-10 px-4 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm font-semibold text-primary dark:text-white flex items-center gap-2 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
+        <span class="material-symbols-outlined text-lg">download</span>ส่งออก
+      </button>
+      <button type="button" onclick="openModal('formModal')" class="h-10 px-4 rounded-lg bg-primary text-white text-sm font-semibold flex items-center gap-2 hover:bg-primary/90 transition-colors dark:bg-white dark:text-primary">
+        <span class="material-symbols-outlined text-lg">add</span>เพิ่มใหม่
+      </button>
+    </div>
+  </div>
+
+  <!-- ตัวอย่าง 4.4: Stat -->
+  <div class="stat-grid grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="portal-card rounded-2xl p-4 flex items-center gap-3">
+      <span class="size-10 rounded-lg bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-300 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">inbox</span></span>
+      <div class="min-w-0"><p class="text-xl font-bold text-primary dark:text-white leading-tight tabular-nums">128</p><p class="text-xs text-primary/70 dark:text-white/70 truncate">ทั้งหมด</p></div>
+    </div>
+    <div class="portal-card rounded-2xl p-4 flex items-center gap-3">
+      <span class="size-10 rounded-lg bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-300 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">schedule</span></span>
+      <div class="min-w-0"><p class="text-xl font-bold text-primary dark:text-white leading-tight tabular-nums">12</p><p class="text-xs text-primary/70 dark:text-white/70 truncate">รอดำเนินการ</p></div>
+    </div>
+    <div class="portal-card rounded-2xl p-4 flex items-center gap-3">
+      <span class="size-10 rounded-lg bg-neutral-100 dark:bg-white/10 text-neutral-600 dark:text-neutral-300 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">task_alt</span></span>
+      <div class="min-w-0"><p class="text-xl font-bold text-primary dark:text-white leading-tight tabular-nums">110</p><p class="text-xs text-primary/70 dark:text-white/70 truncate">เสร็จสิ้น</p></div>
+    </div>
+    <div class="portal-card rounded-2xl p-4 flex items-center gap-3">
+      <span class="size-10 rounded-lg bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">warning</span></span>
+      <div class="min-w-0"><p class="text-xl font-bold text-primary dark:text-white leading-tight tabular-nums">6</p><p class="text-xs text-primary/70 dark:text-white/70 truncate">เลยกำหนด</p></div>
+    </div>
+  </div>
+
+  <!-- ตัวอย่าง 4.6: Filter + Table -->
+  <div class="portal-card rounded-2xl overflow-hidden">
+    <form class="p-4 border-b border-neutral-100 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3" onsubmit="event.preventDefault()">
+      <div class="relative sm:col-span-2 lg:col-span-8">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-lg">search</span>
+        <input type="search" placeholder="ค้นหา..." aria-label="ค้นหา" class="w-full h-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg pl-10 pr-3 text-sm text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/15 focus:border-neutral-400">
+      </div>
+      <select aria-label="สถานะ" class="lg:col-span-2 w-full h-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg pl-3 pr-10 text-sm text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/15 focus:border-neutral-400">
+        <option>ทุกสถานะ</option><option>รอดำเนินการ</option><option>เสร็จสิ้น</option>
+      </select>
+      <button class="lg:col-span-2 h-10 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary/90 dark:bg-white dark:text-primary">ค้นหา</button>
+    </form>
+    <div class="responsive-table-wrap relative">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-xs font-semibold text-primary/70 dark:text-white/70 border-b border-neutral-100 dark:border-neutral-800">
+            <th class="px-5 py-3">รายการ</th>
+            <th class="px-5 py-3 hidden md:table-cell">วันที่</th>
+            <th class="px-5 py-3">สถานะ</th>
+            <th class="px-5 py-3 w-px"><span class="sr-only">จัดการ</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+            <td class="px-5 py-3"><p class="font-medium text-primary dark:text-white">รายการตัวอย่าง 1</p><p class="text-xs text-primary/70 dark:text-white/70">ฝ่ายบริหาร</p></td>
+            <td class="px-5 py-3 hidden md:table-cell tabular-nums">02/12/2569</td>
+            <td class="px-5 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"><span class="material-symbols-outlined text-sm">schedule</span>รอดำเนินการ</span></td>
+            <td class="px-5 py-3"><div class="flex gap-1 justify-end">
+              <button type="button" title="แก้ไข" aria-label="แก้ไข" class="size-8 rounded-lg flex items-center justify-center text-primary/40 dark:text-white/30 hover:bg-primary/10 dark:hover:bg-white/10 hover:text-primary dark:hover:text-white transition-all"><span class="material-symbols-outlined text-lg">edit</span></button>
+              <button type="button" title="ลบ" aria-label="ลบ" onclick="deleteRow(this, 'รายการตัวอย่าง 1')" class="size-8 rounded-lg flex items-center justify-center text-red-400/60 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 transition-all"><span class="material-symbols-outlined text-lg">delete</span></button>
+            </div></td>
+          </tr>
+          <tr class="border-t border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+            <td class="px-5 py-3"><p class="font-medium text-primary dark:text-white">รายการตัวอย่าง 2</p><p class="text-xs text-primary/70 dark:text-white/70">ฝ่ายบัญชี</p></td>
+            <td class="px-5 py-3 hidden md:table-cell tabular-nums">01/12/2569</td>
+            <td class="px-5 py-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"><span class="material-symbols-outlined text-sm">check_circle</span>เสร็จสิ้น</span></td>
+            <td class="px-5 py-3"><div class="flex gap-1 justify-end">
+              <button type="button" title="แก้ไข" aria-label="แก้ไข" class="size-8 rounded-lg flex items-center justify-center text-primary/40 dark:text-white/30 hover:bg-primary/10 dark:hover:bg-white/10 hover:text-primary dark:hover:text-white transition-all"><span class="material-symbols-outlined text-lg">edit</span></button>
+              <button type="button" title="ลบ" aria-label="ลบ" onclick="deleteRow(this, 'รายการตัวอย่าง 2')" class="size-8 rounded-lg flex items-center justify-center text-red-400/60 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 transition-all"><span class="material-symbols-outlined text-lg">delete</span></button>
+            </div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</main>
+</div>
+
+<!-- ═══════════ MODAL ฟอร์ม (4.9) ═══════════ -->
+<div id="formModal" data-keep class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50">
+  <div class="bg-white dark:bg-neutral-900 rounded-2xl shadow-xl border border-black/[0.06] dark:border-white/5 w-full max-w-2xl max-h-[90vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="px-6 py-4 border-b border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+      <h3 id="formModalTitle" class="text-lg font-bold text-primary dark:text-white">เพิ่มรายการ</h3>
+      <button type="button" onclick="closeModal('formModal')" aria-label="ปิด" class="size-8 rounded-lg flex items-center justify-center text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="itemForm" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="md:col-span-2">
+        <label for="f-title" class="block text-sm font-semibold text-primary dark:text-white mb-1.5">ชื่อรายการ <span class="text-red-500">*</span></label>
+        <input id="f-title" type="text" name="title" required class="w-full h-10 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg px-3 text-sm text-primary dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary/15 focus:border-neutral-400">
+      </div>
+      <div class="md:col-span-2">
+        <label for="f-detail" class="block text-sm font-semibold text-primary dark:text-white mb-1.5">รายละเอียด</label>
+        <textarea id="f-detail" name="detail" rows="3" class="w-full py-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg px-3 text-sm text-primary dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary/15 focus:border-neutral-400"></textarea>
+      </div>
+    </form>
+    <div class="px-6 py-4 border-t border-neutral-100 dark:border-neutral-800 flex justify-end gap-2">
+      <button type="button" onclick="closeModal('formModal')" class="h-10 px-4 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm font-semibold text-primary dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">ยกเลิก</button>
+      <button type="submit" form="itemForm" class="h-10 px-4 rounded-lg bg-primary text-white text-sm font-semibold flex items-center gap-2 hover:bg-primary/90 transition-colors dark:bg-white dark:text-primary"><span class="material-symbols-outlined text-lg">save</span>บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- JS กลาง: sidebar, modal, confirmDialog(), showToast() -->
+<script src="assets/js/portal-ui.js"></script>
+<script>
+/* ═══════════ ตัวอย่างการใช้งาน (ลบ/แก้ได้) ═══════════ */
+document.getElementById('itemForm').addEventListener('submit', e => {
+    e.preventDefault();
+    showToast('บันทึกแล้ว');
+    closeModal('formModal'); e.target.reset();
+});
+async function deleteRow(btn, title) {
+    if (!await confirmDialog({ title: 'ลบ "' + title + '"?', text: 'ลบแล้วกู้คืนไม่ได้', okText: 'ลบ' })) return;
+    btn.closest('tr').remove();
+    showToast('ลบแล้ว');
+}
+</script>
+</body>
+</html>
