@@ -34,9 +34,9 @@
 **เขียนทับได้เลย (ไฟล์ของ kit):** `DESIGN.md`, `DESIGN.webportal.md`, `AI-RULES.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.cursor/rules/webportal-design.mdc`, `README.md`, `CHANGELOG.md`, `KIT-FEEDBACK*.md`, `assets/css/portal.css`, `assets/js/portal-ui.js`, `php/layout/*.php`, `tools/check-classes.py`, `examples/`, `webportal/`
 
 **รวมเอง (ระบบอาจแก้ไว้):**
-- `CLAUDE.md` — ถ้าเพิ่มเนื้อหาของระบบไว้ ให้คงบรรทัด `@AI-RULES.md` / `@DESIGN.md` แล้วเก็บเนื้อหาเดิม
-- `tailwind/tailwind.config.js` — คง `content` ของระบบไว้ รับเฉพาะส่วนอื่น
-- `assets/css/tailwind.css` — ถ้าระบบ build เอง ห้ามทับ ให้ `npm run build` ใหม่แทน
+- `CLAUDE.md`: ถ้าเพิ่มเนื้อหาของระบบไว้ ให้คงบรรทัด `@AI-RULES.md` / `@DESIGN.md` แล้วเก็บเนื้อหาเดิม
+- `tailwind/tailwind.config.js`: คง `content` ของระบบไว้ รับเฉพาะส่วนอื่น
+- `assets/css/tailwind.css`: ถ้าระบบ build เอง ห้ามทับ ให้ `npm run build` ใหม่แทน
 
 **ห้ามเขียนทับ (ของระบบ):** `assets/css/app.css`, `DESIGN.<ชื่อระบบ>.md`, หน้าของระบบที่สร้างจาก `starter.html` / `php/page-example.php`, โฟลเดอร์ `docs/`
 
@@ -50,7 +50,7 @@ npm run build      # เขียนทับ ../assets/css/tailwind.css
 ```
 `content` อ่าน `DESIGN.md` และ `DESIGN.webportal.md` ด้วยเสมอ ทุก class ในเอกสารจึงยังอยู่ครบหลัง build
 
-## ตรวจแล้ว (v1.3)
+## ผลทดสอบ v1.3
 - ทุก class ใน `DESIGN.md`, `starter.html`, `examples/dashboard.html`, `portal-ui.js` มีใน `tailwind.css` + `portal.css`
 - `starter.html` และ `examples/dashboard.html` เปิดบน Chrome ได้ จอ 375px ไม่ล้นจอ
 - `php/` ผ่าน `php -l` และรันบน XAMPP ได้ ทดสอบ layout กับ URL โฟลเดอร์ (`/all_report/`), หน้าที่ใช้ `$h` เป็นตัวนับ loop, `$html_lang = 'en'`, `?v=` cache-busting และ sidebar หลาย group
