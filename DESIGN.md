@@ -275,7 +275,7 @@ JS: `v.toLocaleString('th-TH')` สำหรับตัวเต็ม, `new Da
 
 ระบบลูก **ไม่ copy เมนูทั้งหมดของ portal** ใช้โครงนี้แทน (มีใน `starter.html` และ `php/layout/sidebar.php` แล้ว):
 
-1. **Brand** โลโก้ `corporate_fare` + "CorpPortal / Internal Hub" เป็นชื่อ/โลโก้ **จริง** ของ Webportal ทุกระบบใช้เหมือนกัน ห้ามเปลี่ยนเป็นชื่อระบบตัวเอง
+1. **Brand** โลโก้ Journal (`assets/img/journal-emblem.png` รูปเดียวกันทุกระบบ ไม่ใช้ไอคอน Material Symbols) + "CorpPortal / Internal Hub" เป็นชื่อ/โลโก้ **จริง** ของ Webportal ทุกระบบใช้เหมือนกัน ห้ามเปลี่ยนเป็นชื่อระบบตัวเอง
 2. **กลับ Webportal** ลิงก์ `arrow_back` ไป `https://journalcorp.co.th/webportal/pages/home.php` อยู่บนสุดเสมอ ตามด้วยเส้นคั่น `my-2`
 3. **group เมนูของระบบ** ค่าเริ่มต้น 1 group ชื่อ + ไอคอนของระบบ ทุกเมนู (รวม "ตั้งค่า") อยู่ใน group นี้ 🎛 ระบบที่มีหน้าเยอะ (ประมาณ 8 หน้าขึ้นไป) แบ่งเป็น **หลาย group** ได้ เช่น รายงาน / ข้อมูลหลัก / ตั้งค่า (`php/layout/sidebar.php` ส่ง `$app_menu` แบบมี `items` ดูหัวไฟล์) group ที่มีหน้าปัจจุบันเปิดอยู่ (`bg-primary text-white` + ลูกศรหมุน 180°) group อื่นปิด (หน้าตาแบบเมนูหลักข้อ 3.1) ถ้าไม่มี group ไหนมีหน้าปัจจุบันให้เปิด group แรก เมนูย่อย active ใช้ `bg-primary/10 text-primary dark:text-white font-semibold` + `aria-current="page"`
 4. **ออกจากระบบ** (ถ้าระบบมี logout ของตัวเอง)

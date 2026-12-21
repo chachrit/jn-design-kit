@@ -110,7 +110,6 @@ details > summary.list-none::-webkit-details-marker { display: none; }
   /* brand: โลโก้อย่างเดียว ปุ่มกางวางทับโลโก้ ชี้/Tab แล้วโลโก้จางหาย */
   html.portal-nav-collapsed #sidebar-drawer .portal-nav-brand { position: relative; justify-content: center; }
   html.portal-nav-collapsed #sidebar-drawer .portal-nav-logo { width: 36px; height: 36px; }
-  html.portal-nav-collapsed #sidebar-drawer .portal-nav-logo .material-symbols-outlined { font-size: 20px; }   /* เท่าไอคอนเมนู */
   html.portal-nav-collapsed #sidebar-drawer .portal-nav-toggle {
     position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; background: #f1f1f3;
   }
@@ -145,3 +144,6 @@ details > summary.list-none::-webkit-details-marker { display: none; }
 }
 /* ป้ายชื่อเมนูตอนพับ: portal-ui.js สร้างเป็น position:fixed (ไม่โดน overflow ของ sidebar ตัด) หน้าตาเดียวกับ .portal-tip */
 .portal-nav-tip { position: fixed; transform: translateY(-50%); display: none; }
+
+/* โลโก้ Journal (PNG เส้นเทาเข้ม) กลับเป็นสีอ่อนใน dark mode */
+html.dark .portal-nav-logo { filter: invert(1); }

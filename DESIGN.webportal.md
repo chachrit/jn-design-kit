@@ -56,9 +56,7 @@ include __DIR__ . '/../includes/sidebar.php';  // <aside id="sidebar-drawer">
   <div class="p-6 flex flex-col gap-8 h-full">
     <!-- Brand -->
     <div class="flex items-center gap-3">
-      <div class="bg-primary rounded-lg size-10 flex items-center justify-center text-white">
-        <span class="material-symbols-outlined">corporate_fare</span>
-      </div>
+      <img src="assets/img/journal-emblem.png" alt="" class="size-10 object-contain shrink-0"/>
       <div class="flex flex-col">
         <p class="text-primary dark:text-white text-sm font-bold leading-tight">CorpPortal</p>
         <p class="text-primary/70 dark:text-white/70 text-xs font-normal">Internal Hub</p>

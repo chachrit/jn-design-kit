@@ -1,5 +1,13 @@
 # CHANGELOG — Webportal Design Kit
 
+## 1.6.1 — 21 ธ.ค. 2569
+เปลี่ยนโลโก้ใน brand ของ sidebar จากไอคอน `corporate_fare` เป็นโลโก้ Journal
+
+- เพิ่ม `assets/img/journal-emblem.png` (256×256) ใช้ใน `php/layout/sidebar.php`, `starter.html`, `examples/dashboard.html` (`<img class="portal-nav-logo …">` แทนกล่องสีดำ + ไอคอน)
+- `portal.css`: `html.dark .portal-nav-logo { filter: invert(1) }` ให้โลโก้เส้นเทาเข้มอ่านได้ใน dark mode ลบกฎขนาดไอคอนของโลโก้ตอนพับที่ไม่ใช้แล้ว
+- `DESIGN.md` ข้อ 3.0c / `DESIGN.webportal.md` ปรับข้อความ brand ให้ตรง
+- เลขเวอร์ชันในหัวไฟล์ยังเป็น 1.6 (แก้เฉพาะรูปและ CSS ไม่มีตัวแปรหรือ markup ที่ระบบลูกต้องแก้) ระบบลูกอัปเดตโดยเขียนทับ `assets/img/`, `portal.css`, `php/layout/sidebar.php`
+
 ## 1.6 — 21 ธ.ค. 2569
 ตาม feedback **"รอบที่ 6 (IQC Portal) ตอบ v1.5"** ในไฟล์ `KIT-FEEDBACK-2569-12-21-r6.md` (#76–79) · IQC ถอนข้อ #70 (ไม่แจกไฟล์ subset ไอคอน)
 
