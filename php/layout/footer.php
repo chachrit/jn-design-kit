@@ -1,5 +1,5 @@
 <?php
-/** Webportal Design Kit v1.4 — layout/footer.php  ปิด content/main/layout + โหลด portal-ui.js (หน้าต้องปิด </body></html> เองหลัง <script> ของหน้า) */
+/** Webportal Design Kit v1.5 — layout/footer.php  ปิด content/main/layout + โหลด portal-ui.js (หน้าต้องปิด </body></html> เองหลัง <script> ของหน้า) */
 ?>
 </div>
 </main>

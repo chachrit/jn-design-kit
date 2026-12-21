@@ -1,6 +1,6 @@
 # Webportal Design System — ภาคผนวกเฉพาะ repo webportal (DESIGN.webportal.md)
 
-> **เวอร์ชัน 1.4 · 21 ธ.ค. 2569** · ใช้คู่กับ `DESIGN.md` (กฎกลาง) **เลขข้อตรงกับ `DESIGN.md`**
+> **เวอร์ชัน 1.5 · 21 ธ.ค. 2569** · ใช้คู่กับ `DESIGN.md` (กฎกลาง) **เลขข้อตรงกับ `DESIGN.md`**
 > ไฟล์นี้ใช้เฉพาะหน้าใน **repo webportal** (`pages/`, `includes/`) — **ระบบลูก / ระบบแยก repo ไม่ต้องอ่าน** ใช้ `DESIGN.md` + `php/layout/` หรือ `starter.html`
 > แยกออกมาจาก `DESIGN.md` ใน v1.3 ตาม `KIT-FEEDBACK-2569-12-09.md` ข้อ 56 เนื้อหาเหมือนเดิม
 

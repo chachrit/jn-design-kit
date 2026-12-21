@@ -10,6 +10,7 @@ module.exports = {
       '../DESIGN.webportal.md',       // และใน DESIGN.webportal.md
       '../**/*.{html,php,js,vue,jsx,tsx}',  // แก้ให้ตรงกับไฟล์ของระบบคุณ
       '!../**/node_modules/**',
+      '!../assets/js/thirdparty/**',  // Chart.js ที่แจกมากับ kit ไม่ต้องสแกน
     ],
   },
   darkMode: 'class',

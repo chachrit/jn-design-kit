@@ -1,5 +1,27 @@
 # CHANGELOG — Webportal Design Kit
 
+## 1.5 — 21 ธ.ค. 2569
+ตาม feedback **"รอบที่ 5 (IQC Portal) ตอบ v1.4"** ในไฟล์ `KIT-FEEDBACK-2569-12-21-r5.md` (#71–75) และข้อ #69–70 ที่ค้างจากรอบ 4
+
+**self-host (🎛 เลือกเปิดได้ ค่าเริ่มต้นปิด ระบบเดิมไม่ต้องแก้)**
+- #69 `assets/fonts/` (Prompt thai + latin 300–700 woff2 10 ไฟล์ ~155 KB, Material Symbols Outlined ชุดเต็ม ~3.9 MB, ไฟล์ license OFL-1.1 / Apache-2.0) + `assets/css/fonts.css` · PHP `$self_host_fonts = true` · README หัวข้อ "ใช้งานบน server ที่ออกเน็ตไม่ได้" (MIME `.woff2` ของ IIS ต้อง `remove` ก่อน `mimeMap` และ Apache) · DESIGN.md 1.2
+- #71 `assets/js/thirdparty/chart.umd.min.js` (Chart.js **4.4.1** + license MIT) · PHP `$chart_src = 'local'` หรือ path / URL เอง · ยังล็อก 4.4.1 ระบบที่ self-host เองต้องใช้ 4.4.1 ตรงตัว (IQC ใช้ 4.4.7 ที่ kit ไม่ได้ทดสอบ ถ้าต้องการให้ยกเป็น 4.4.x ให้เสนอผ่าน feedback) · `tailwind.config.js` ไม่สแกน `assets/js/thirdparty/`
+- ใช้ไฟล์จาก npm `@fontsource/prompt` 5.3.1, `material-symbols` 0.51.0, `chart.js` 4.4.1 (ตรวจสัญญาอนุญาตจากไฟล์ LICENSE ในแพ็กเกจแล้ว ทีมควรตรวจยืนยันก่อนแจกจริง)
+
+**ยังไม่ทำ**
+- #70 ไฟล์ subset ของ Material Symbols: README อธิบายวิธีทำเอง 2 แบบ (Google Fonts `icon_names`, `pyftsubset`) แต่**ยังไม่ได้ทดสอบ**และไม่ได้แจกไฟล์ subset (เครื่องที่ทำ kit ไม่มี fonttools)
+
+**แก้ตามข้อเสนอ**
+- #72 ตอนพับ padding บนของ sidebar เท่าตอนกาง (24px) โลโก้ไม่ขยับ
+- #73 ไอคอนในโลโก้ตอนพับ 20px เท่าไอคอนเมนู
+- #74 DESIGN.md 3.0c ใส่ตัวอย่างทับข้อความ `$confirm_leave` ด้วย `$kit_text`
+- #75 ไฟล์ feedback รอบ 4 มีตารางสถานะต่อข้อ
+
+**ผลกระทบกับระบบที่ใช้อยู่**
+- เขียนทับตามปกติ หน้าตาเปลี่ยนเฉพาะโลโก้ตอนพับ (ถ้าระบบเปิด `$sidebar_collapsible`) ระบบที่ไม่ตั้ง `$self_host_fonts` / `$chart_src` ใช้ CDN เหมือนเดิม
+- repo ใหญ่ขึ้น ~4.3 MB (ฟอนต์ + Chart.js)
+- ถ้าระบบเคย self-host เอง (เช่น `fonts.css` ใน `app.css`) เปลี่ยนมาใช้ของ kit แล้วลบของตัวเองได้
+
 ## 1.4 — 21 ธ.ค. 2569
 ตาม feedback **"Feedback ต่อ Webportal Design Kit — รอบที่ 4 (IQC Portal)"** ในไฟล์ `KIT-FEEDBACK-2569-12-21.md` ข้อ #60–68 (**#69–70 ฟอนต์ self-host / subset ของ Material Symbols ยังไม่ทำ** แยกเป็นรอบถัดไป เพราะต้องเพิ่มไฟล์ฟอนต์ + README)
 

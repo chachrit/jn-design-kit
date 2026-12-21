@@ -1,6 +1,6 @@
 # Webportal Design System (DESIGN.md)
 
-> **เวอร์ชัน 1.4 · 21 ธ.ค. 2569** (ดูการเปลี่ยนแปลงใน `CHANGELOG.md` · ต้นฉบับและวิธีเสนอแก้ ข้อ 12)
+> **เวอร์ชัน 1.5 · 21 ธ.ค. 2569** (ดูการเปลี่ยนแปลงใน `CHANGELOG.md` · ต้นฉบับและวิธีเสนอแก้ ข้อ 12)
 
 > ไฟล์กลางสำหรับ dev และ AI (Claude / Copilot / Cursor) ใช้อ่านก่อนสร้างหรือแก้หน้าเว็บที่จะอยู่ใน/เชื่อมกับ **Webportal (CorpPortal – Internal Hub)**
 > เป้าหมาย: ทุกระบบที่ dev แยกกัน ต้องหน้าตาเหมือนเป็นเว็บเดียวกัน
@@ -107,8 +107,14 @@ module.exports = {
 
 ท้าย `<body>` โหลด `<script src="assets/js/portal-ui.js"></script>` (sidebar, modal, `confirmDialog()`, `showToast()`)
 
+**ใช้งานบน server / เครื่องที่ออกอินเทอร์เน็ตไม่ได้ (🎛 v1.5)** ค่าเริ่มต้นโหลดฟอนต์จาก Google Fonts และ Chart.js จาก jsdelivr ถ้าเครือข่ายออกเน็ตไม่ได้ ไอคอนจะกลายเป็นข้อความ (`dashboard`, `arrow_back` …) ฟอนต์ตกไปเป็น sans-serif และกราฟไม่ขึ้น ให้ใช้ไฟล์ที่แจกมากับ kit แทน:
+- ฟอนต์: PHP ตั้ง `$self_host_fonts = true` · HTML เปลี่ยน `<link>` Google Fonts สองบรรทัดเป็น `<link href="assets/css/fonts.css" rel="stylesheet"/>` (วางก่อน `tailwind.css`) ไฟล์อยู่ใน `assets/fonts/` (Prompt 300–700 thai + latin ~155 KB, Material Symbols ชุดเต็ม ~3.9 MB) พร้อมไฟล์ license (OFL-1.1 / Apache-2.0)
+- Chart.js: PHP ตั้ง `$chart_src = 'local'` · HTML ใช้ `<script src="assets/js/thirdparty/chart.umd.min.js">` (4.4.1) ระบบที่ self-host เอง **ต้องเป็น 4.4.1** ตรงตัว (ชื่อโฟลเดอร์ `thirdparty` ไม่ใช้ `vendor` / `lib` เพราะ IIS request filtering ของบางระบบซ่อน path นั้น)
+- MIME `.woff2` ของ server: ดู README หัวข้อ "ใช้งานบน server ที่ออกเน็ตไม่ได้"
+- ไอคอนชุดเต็มใหญ่ (~3.9 MB) ครั้งแรกที่เปิด (ยังไม่ cache) ไอคอนอาจว่างชั่วครู่เพราะ `font-display: block` ลดขนาดได้ด้วยการทำ subset เฉพาะไอคอนที่ระบบใช้ (README หัวข้อเดียวกัน)
+
 **Library**
-- 🔒 กราฟใช้ **Chart.js 4.4.1** เท่านั้น, QR ใช้ **qrcodejs 1.0.0**
+- 🔒 กราฟใช้ **Chart.js 4.4.1** เท่านั้น (self-host ได้ตามด้านบน), QR ใช้ **qrcodejs 1.0.0**
 - 🎛 **JS utility ที่ไม่มี style ของตัวเอง** ใช้ได้ เช่น SortableJS (ลากเรียง), SheetJS (ส่งออก Excel) บันทึกชื่อ + เวอร์ชันใน `DESIGN.<ชื่อระบบ>.md` สิ่งที่ library สร้างบนหน้าจอต้องใช้ class ของ kit
 - ❌ ห้าม UI/CSS framework และ library ที่มี style / ธีมของตัวเอง: Bootstrap, SweetAlert, jQuery UI, datepicker หรือ DataTables ที่ใช้ธีมของมันเอง และห้าม jQuery
 
@@ -253,6 +259,7 @@ JS: `v.toLocaleString('th-TH')` สำหรับตัวเต็ม, `new Da
 **Layout:**
 - ระบบ PHP ใช้ `php/layout/{head,sidebar,header,footer}.php` ตั้งค่าผ่านตัวแปร (ดู `php/page-example.php`) `$asset_base` คือ path จากหน้าไปโฟลเดอร์ที่มี `assets/` เช่น `'.'`, `'..'` หรือ `'/all_report'`
   - ตัวแปรเสริม (v1.2): `$html_lang` (`'th'` / `'en'` ข้อความของ layout เปลี่ยนตามให้เอง หรือทับบางคำด้วย `$kit_text`), `$extra_head` (HTML `<link>`/`<meta>` เพิ่มใน `<head>`), `$header_right` (เมนูขวาของ header ข้อ 3.1b), `$asset_dir` (path บนดิสก์ ปกติไม่ต้องใส่)
+  - ตัวแปรเสริม (v1.5): `$self_host_fonts` (true = ฟอนต์จาก `assets/fonts/` แทน Google Fonts ข้อ 1.2), `$chart_src` (`'local'` = Chart.js ของ kit หรือ path / URL เอง ข้อ 1.2)
   - ตัวแปรเสริม (v1.4): `$sidebar_collapsible` (true = sidebar พับเป็นแถบไอคอนได้ ข้อ 3.1), `$header_sticky` (false = header ไม่ติดด้านบน ข้อ 3.1b), `$confirm_leave` (true หรือข้อความ = ถามก่อนกด "กลับ Webportal" ข้อ 3.0c)
   - layout ต่อ `?v=<เวลาแก้ไฟล์>` ท้าย `tailwind.css` / `portal.css` / `app.css` / `portal-ui.js` ให้เอง (cache-busting) build หรืออัปเดต kit แล้ว browser โหลดไฟล์ใหม่ทันที
   - ตัวแปรภายใน layout ขึ้นต้นด้วย `$kit_` ทั้งหมด หน้า**ห้าม**ตั้งชื่อตัวแปรขึ้นต้นด้วย `$kit_` (ตัวแปรอื่น เช่น `$h`, `$m` ใช้ได้ตามปกติ)
@@ -274,7 +281,7 @@ JS: `v.toLocaleString('th-TH')` สำหรับตัวเต็ม, `new Da
 4. **ออกจากระบบ** (ถ้าระบบมี logout ของตัวเอง)
 5. **กล่องผู้ใช้** ล่างสุด ถ้าไม่รู้ชื่อผู้ใช้ให้ซ่อนทั้งกล่อง
 
-**ถามก่อนกลับ Webportal (🎛 v1.4):** ระบบที่มีฟอร์มยาว ติด `data-confirm-leave` (หรือ `data-confirm-leave="ข้อความ"`) ที่ลิงก์ (PHP: `$confirm_leave = true`) `portal-ui.js` จะถามด้วย `confirmDialog()` ก่อนไป คลิกกลาง / Ctrl / Meta / Shift / Alt + คลิก เปิดแท็บใหม่โดยไม่ถาม ค่าเริ่มต้น**ไม่ถาม** (ไม่อย่างนั้นทุกหน้าของทุกระบบจะถามทุกครั้ง) ใช้กับลิงก์อื่นได้ด้วย (`data-confirm-title`, `data-confirm-ok` ปรับหัวข้อ / ปุ่ม)
+**ถามก่อนกลับ Webportal (🎛 v1.4):** ระบบที่มีฟอร์มยาว ติด `data-confirm-leave` (หรือ `data-confirm-leave="ข้อความ"`) ที่ลิงก์ (PHP: `$confirm_leave = true`) `portal-ui.js` จะถามด้วย `confirmDialog()` ก่อนไป คลิกกลาง / Ctrl / Meta / Shift / Alt + คลิก เปิดแท็บใหม่โดยไม่ถาม ค่าเริ่มต้น**ไม่ถาม** (ไม่อย่างนั้นทุกหน้าของทุกระบบจะถามทุกครั้ง) ปรับข้อความด้วย `$kit_text` ได้ เช่น `$kit_text = ['leave_title' => 'กลับไปหน้า Portal?', 'leave_text' => '…', 'leave_ok' => 'กลับ Portal'];` (ตั้งก่อน include `head.php`) ใช้กับลิงก์อื่นได้ด้วย (`data-confirm-title`, `data-confirm-ok` ปรับหัวข้อ / ปุ่ม)
 
 ปุ่ม group ใช้ `onclick="toggleSubmenu(this)"` จาก `portal-ui.js` (ไม่ต้องเขียน toggle ต่อ group)
 

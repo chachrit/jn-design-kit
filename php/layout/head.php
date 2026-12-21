@@ -1,6 +1,6 @@
 <?php
 /**
- * Webportal Design Kit v1.4 — layout/head.php (ระบบลูก)  🔒 ห้ามแก้ markup/class
+ * Webportal Design Kit v1.5 — layout/head.php (ระบบลูก)  🔒 ห้ามแก้ markup/class
  * ตัวแปรที่ใช้:
  *   $page_title  ชื่อหน้า (แสดงใน <title> และ header)
  *   $app_name    ชื่อระบบ
@@ -9,6 +9,10 @@
  *   $asset_dir   (ไม่บังคับ) path บนดิสก์ของโฟลเดอร์ที่มี assets/ ใช้ทำ cache-busting ?v=<filemtime>
  *                ไม่ใส่ = คำนวณจาก $asset_base ให้เอง (ถ้าหาไฟล์ไม่เจอจะใช้เลขเวอร์ชัน kit แทน)
  *   $use_chart   true = โหลด Chart.js 4.4.1
+ *   $chart_src   (v1.5 🎛) 'local' = ใช้ไฟล์ของ kit (assets/js/thirdparty/chart.umd.min.js, 4.4.1) หรือใส่ path / URL เอง
+ *                (ต้องเป็น Chart.js 4.4.1) ค่าเริ่มต้น = CDN jsdelivr ใช้เมื่อ $use_chart เป็น true เท่านั้น
+ *   $self_host_fonts  (v1.5 🎛) true = โหลดฟอนต์ Prompt + Material Symbols จาก assets/fonts/ (assets/css/fonts.css)
+ *                แทน Google Fonts สำหรับ server / เครื่องที่ออกเน็ตไม่ได้ (ค่าเริ่มต้นปิด ระบบเดิมไม่กระทบ)
  *   $extra_css   true = โหลด assets/css/app.css (CSS เฉพาะระบบ ไฟล์เดียว)
  *   $extra_head  HTML เพิ่มใน <head> เช่น <link>/<meta> ช่วง migrate (ต้อง escape ข้อมูลเองก่อนใส่)
  *   $html_lang   ภาษาของหน้า 'th' (ค่าเริ่มต้น) หรือ 'en' — เปลี่ยนข้อความของ layout ให้อัตโนมัติ
@@ -19,7 +23,7 @@
  *
  * ตัวแปรภายใน layout ขึ้นต้นด้วย $kit_ ทั้งหมด หน้าไม่ควรตั้งชื่อตัวแปรขึ้นต้นด้วย $kit_
  */
-$kit_version = '1.4';
+$kit_version = '1.5';
 $page_title  = $page_title ?? 'หน้าหลัก';
 $app_name    = $app_name ?? 'ชื่อระบบ';
 $asset_base  = rtrim($asset_base ?? '.', '/');
@@ -73,15 +77,23 @@ $kit_asset = function ($rel) use ($asset_base, $asset_dir, $kit_version, $kit_h)
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title><?= $kit_h($page_title) ?> - <?= $kit_h($app_name) ?></title>
+<?php if (!empty($self_host_fonts)): ?>
+<link href="<?= $kit_asset('assets/css/fonts.css') ?>" rel="stylesheet"/>
+<?php else: ?>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<?php endif; ?>
 <link href="<?= $kit_asset('assets/css/tailwind.css') ?>" rel="stylesheet"/>
 <link href="<?= $kit_asset('assets/css/portal.css') ?>" rel="stylesheet"/>
 <?php if (!empty($extra_css)): ?>
 <link href="<?= $kit_asset('assets/css/app.css') ?>" rel="stylesheet"/>
 <?php endif; ?>
 <?php if (!empty($use_chart)): ?>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<?php
+    $kit_chart = $chart_src ?? 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+    $kit_chart = ($kit_chart === 'local') ? $kit_asset('assets/js/thirdparty/chart.umd.min.js') : $kit_h($kit_chart);
+?>
+<script src="<?= $kit_chart ?>"></script>
 <?php endif; ?>
 <?php if (!empty($sidebar_collapsible)): ?>
 <script>try{if(localStorage.getItem('portalNavCollapsed')==='1')document.documentElement.classList.add('portal-nav-collapsed')}catch(e){}</script>
