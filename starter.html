@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <!--
-  Webportal Starter v1.3 (9 ธ.ค. 2569) — สำหรับระบบลูกที่แยก repo
+  Webportal Starter v1.4 (21 ธ.ค. 2569) — สำหรับระบบลูกที่แยก repo
   - copy ไฟล์นี้เป็นหน้าแรก แล้วเติมเนื้อหาในส่วน CONTENT ตาม DESIGN.md ข้อ 4
   - 🔒 ห้ามแก้: <head>, sidebar, header, ไฟล์ portal.css / portal-ui.js
   - แก้ได้: ชื่อหน้า, ชื่อระบบ + ไอคอน + เมนูของระบบใน sidebar, ชื่อ/รหัสผู้ใช้
   - CSS เฉพาะระบบ: assets/css/app.css (ไฟล์เดียว, class prefix app-)
   - ระบบที่เป็น PHP ใช้ php/layout/*.php แทนการ copy ไฟล์นี้
   - ตัวอย่างหน้าแดชบอร์ด: examples/dashboard.html
+  - v1.4: sidebar พับเป็นแถบไอคอนได้ (ไม่ต้องการ = ลบปุ่ม .portal-nav-toggle กับ <script> ใน <head>)
+          header ติดด้านบน (sticky top-0 z-30) · ลิงก์ที่ต้องถามก่อนออกจากหน้า (เช่น ฟอร์มยาว) ใส่ data-confirm-leave
 -->
 <html class="light" lang="th">
 <head>
@@ -18,6 +20,7 @@
 <link href="assets/css/tailwind.css" rel="stylesheet"/>
 <link href="assets/css/portal.css" rel="stylesheet"/>
 <!-- <link href="assets/css/app.css" rel="stylesheet"/>  CSS เฉพาะระบบ (ถ้ามี) -->
+<script>try{if(localStorage.getItem('portalNavCollapsed')==='1')document.documentElement.classList.add('portal-nav-collapsed')}catch(e){}</script>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-primary min-h-screen">
 <div id="sidebar-overlay" onclick="closeMobileSidebar()"></div>
@@ -25,50 +28,55 @@
 
 <!-- ═══════════ SIDEBAR แบบสั้นของระบบลูก (DESIGN.md 3.0c) ═══════════ -->
 <aside id="sidebar-drawer" class="hidden lg:flex lg:static w-72 border-r border-black/5 dark:border-white/10 flex-col h-full lg:h-screen overflow-y-auto">
-  <div class="p-6 flex flex-col gap-8 h-full">
+  <div class="portal-nav-inner p-6 flex flex-col gap-8 h-full">
     <!-- Brand: โลโก้/ชื่อจริงของ Webportal ห้ามเปลี่ยน -->
-    <div class="flex items-center gap-3">
-      <div class="bg-primary rounded-lg size-10 flex items-center justify-center text-white">
+    <div class="portal-nav-brand flex items-center gap-3">
+      <div class="portal-nav-logo bg-primary rounded-lg size-10 flex items-center justify-center text-white shrink-0">
         <span class="material-symbols-outlined">corporate_fare</span>
       </div>
-      <div class="flex flex-col">
+      <div class="portal-nav-text flex flex-col">
         <p class="text-primary dark:text-white text-sm font-bold leading-tight">CorpPortal</p>
         <p class="text-primary/70 dark:text-white/70 text-xs font-normal">Internal Hub</p>
       </div>
+      <!-- ปุ่มพับ/กาง (v1.4 🎛) ไม่ต้องการลบปุ่มนี้ + <script> ใน <head> -->
+      <button type="button" onclick="toggleSidebarCollapse()" class="portal-nav-toggle ml-auto hidden lg:flex size-9 rounded-lg items-center justify-center text-primary/70 dark:text-white/70 hover:bg-primary/10 dark:hover:bg-white/10 transition-colors" aria-expanded="true" aria-controls="sidebar-drawer" aria-label="พับเมนู" data-label-collapse="พับเมนู" data-label-expand="กางเมนู">
+        <span class="material-symbols-outlined text-lg">left_panel_close</span>
+      </button>
     </div>
 
     <nav class="flex flex-col gap-1 grow" aria-label="เมนูหลัก">
       <!-- กลับ Webportal (ทุกระบบลูกต้องมี อยู่บนสุดเสมอ) -->
-      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary dark:text-white/80 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors" href="https://journalcorp.co.th/webportal/pages/home.php">
+      <!-- หน้าฟอร์มยาว: ใส่ data-confirm-leave="ข้อความ" ถามก่อนกลับ (ไม่ใส่ = ไม่ถาม) -->
+      <a class="portal-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary dark:text-white/80 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors" href="https://journalcorp.co.th/webportal/pages/home.php" data-nav-tip="กลับ Webportal">
         <span class="material-symbols-outlined">arrow_back</span>
-        <span class="text-sm font-medium">กลับ Webportal</span>
+        <span class="portal-nav-text text-sm font-medium">กลับ Webportal</span>
       </a>
       <div class="my-2 border-t border-black/5 dark:border-white/10"></div>
 
       <!-- เมนูของระบบนี้: group เดียว เปิดไว้เสมอ (bg-primary text-white + submenu flex + ลูกศรหมุน) -->
-      <div>
-        <button type="button" class="flex items-center gap-3 px-3 py-2.5 rounded-lg w-full bg-primary text-white transition-colors" onclick="toggleSubmenu(this)" aria-expanded="true">
+      <div class="portal-nav-group">
+        <button type="button" class="portal-nav-group-btn flex items-center gap-3 px-3 py-2.5 rounded-lg w-full bg-primary text-white transition-colors" onclick="toggleSubmenu(this)" aria-expanded="true">
           <span class="material-symbols-outlined">apps</span>
           <span class="text-sm font-medium flex-1 text-left">ชื่อระบบ</span>
           <span class="material-symbols-outlined text-sm submenu-icon transition-transform" style="transform:rotate(180deg)">expand_more</span>
         </button>
-        <div class="ml-8 mt-1 flex flex-col gap-1">
+        <div class="portal-nav-sub ml-8 mt-1 flex flex-col gap-1">
           <!-- เมนูย่อย active: bg-primary/10 text-primary dark:text-white font-semibold + aria-current="page" -->
-          <a class="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-white font-semibold transition-colors text-xs" href="#" aria-current="page">
+          <a class="portal-nav-item flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-white font-semibold transition-colors text-xs" href="#" data-nav-tip="รายการ" aria-current="page">
             <span class="material-symbols-outlined text-sm">list</span>
-            <span>รายการ</span>
+            <span class="portal-nav-text">รายการ</span>
           </a>
-          <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-primary dark:text-white/70 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors text-xs" href="examples/dashboard.html">
+          <a class="portal-nav-item flex items-center gap-2 px-3 py-2 rounded-lg text-primary dark:text-white/70 hover:bg-primary/5 dark:hover:bg-white/5 transition-colors text-xs" href="examples/dashboard.html" data-nav-tip="แดชบอร์ด">
             <span class="material-symbols-outlined text-sm">dashboard</span>
-            <span class="font-medium">แดชบอร์ด</span>
+            <span class="portal-nav-text font-medium">แดชบอร์ด</span>
           </a>
         </div>
       </div>
 
       <div class="my-4 border-t border-black/5 dark:border-white/10"></div>
-      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="#logout">
+      <a class="portal-nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="#logout" data-nav-tip="ออกจากระบบ">
         <span class="material-symbols-outlined">logout</span>
-        <span class="text-sm font-medium">ออกจากระบบ</span>
+        <span class="portal-nav-text text-sm font-medium">ออกจากระบบ</span>
       </a>
     </nav>
 
@@ -77,11 +85,11 @@
     </button>
 
     <!-- ผู้ใช้ -->
-    <div class="flex items-center gap-3 pt-4 border-t border-black/5 dark:border-white/10">
+    <div class="portal-nav-user flex items-center gap-3 pt-4 border-t border-black/5 dark:border-white/10" data-nav-tip="ชื่อ นามสกุล">
       <span class="size-9 rounded-full bg-neutral-100 dark:bg-white/10 flex items-center justify-center shrink-0">
         <span class="material-symbols-outlined text-primary/70 dark:text-white/70">person</span>
       </span>
-      <div class="flex flex-col min-w-0">
+      <div class="portal-nav-text flex flex-col min-w-0">
         <p class="text-primary dark:text-white text-xs font-bold truncate">ชื่อ นามสกุล</p>
         <p class="text-primary/70 dark:text-white/70 text-xs">รหัส 000000</p>
       </div>
@@ -92,7 +100,7 @@
 <main class="flex-1 flex flex-col overflow-y-auto bg-[#f6f6f7] dark:bg-background-dark">
 
 <!-- ═══════════ HEADER (DESIGN.md 3.1b) ═══════════ -->
-<header class="flex items-center justify-between px-4 lg:px-8 py-3 lg:py-4 bg-[#fafafa] dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+<header class="sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8 py-3 lg:py-4 bg-[#fafafa] dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
   <div class="flex items-center gap-3">
     <button type="button" onclick="openMobileSidebar()" class="lg:hidden p-2 rounded-lg text-primary dark:text-white hover:bg-primary/10 dark:hover:bg-white/10 transition-colors -ml-1" aria-label="เปิดเมนู">
       <span class="material-symbols-outlined text-xl">menu</span>

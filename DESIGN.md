@@ -1,6 +1,6 @@
 # Webportal Design System (DESIGN.md)
 
-> **เวอร์ชัน 1.3 · 9 ธ.ค. 2569** (ดูการเปลี่ยนแปลงใน `CHANGELOG.md` · ต้นฉบับและวิธีเสนอแก้ ข้อ 12)
+> **เวอร์ชัน 1.4 · 21 ธ.ค. 2569** (ดูการเปลี่ยนแปลงใน `CHANGELOG.md` · ต้นฉบับและวิธีเสนอแก้ ข้อ 12)
 
 > ไฟล์กลางสำหรับ dev และ AI (Claude / Copilot / Cursor) ใช้อ่านก่อนสร้างหรือแก้หน้าเว็บที่จะอยู่ใน/เชื่อมกับ **Webportal (CorpPortal – Internal Hub)**
 > เป้าหมาย: ทุกระบบที่ dev แยกกัน ต้องหน้าตาเหมือนเป็นเว็บเดียวกัน
@@ -23,7 +23,7 @@
 |---|---|---|
 | 🔒 **Locked** | layout (sidebar / header / content wrapper), ฟอนต์ Prompt, Material Symbols, สี `primary` + `neutral-*` + สีสถานะ, `portal-card rounded-2xl`, ปุ่ม/input `h-10`, radius scale, toast / confirm / modal, `portal.css` + `portal-ui.js` | copy ตามเอกสารเท่านั้น ห้ามแก้ |
 | 🧩 **Extendable** | component เฉพาะระบบที่ไม่มีในเอกสาร | ประกอบจาก token ของระดับ Locked เท่านั้น (ไม่มีสี / radius / เงาใหม่) บันทึกใน `DESIGN.<ชื่อระบบ>.md` **เฉพาะ component ที่ใช้ซ้ำหลายจุด หรือ pattern ใหม่ที่ kit ไม่มี** ส่วน Tailwind utility ทั่วไป (layout, spacing, flex/grid, ขนาด) ใช้ได้เลยไม่ต้องบันทึก |
-| 🎛 **Configurable** | ความกว้าง content (`max-w-7xl` / `max-w-screen-2xl`), dark mode, สีประจำหมวด / ไล่เฉดในกราฟ (ข้อ 4.13), เมนูด้านขวาของ header, จำนวน group เมนูของระบบลูก (ข้อ 3.0c), preset ของ date range (ข้อ 4.17), animation ตามหลักข้อ 2.6, JS utility ที่ไม่มี style (ข้อ 1.2) | ระบบเลือกเองได้ (ที่ต้องบันทึกระบุไว้ในข้อนั้น) |
+| 🎛 **Configurable** | ความกว้าง content (`max-w-7xl` / `max-w-screen-2xl`), dark mode, สีประจำหมวด / ไล่เฉดในกราฟ (ข้อ 4.13), เมนูด้านขวาของ header, header ติดด้านบนหรือไม่ (ข้อ 3.1b), sidebar พับเป็นแถบไอคอนได้หรือไม่ (ข้อ 3.1), ถามยืนยันก่อนกลับ Webportal (ข้อ 3.0c), จำนวน group เมนูของระบบลูก (ข้อ 3.0c), preset ของ date range (ข้อ 4.17), animation ตามหลักข้อ 2.6, JS utility ที่ไม่มี style (ข้อ 1.2) | ระบบเลือกเองได้ (ที่ต้องบันทึกระบุไว้ในข้อนั้น) |
 
 ### 0.2 กฎที่ AI ต้องทำตามทุกข้อ
 
@@ -42,6 +42,7 @@
 13. ห้ามใช้ `font-extrabold` / `font-black` เพราะ Prompt โหลดไว้แค่ถึง 700
 14. หน้าใหม่ใน webportal ใช้โครง PHP ข้อ 3.0 ของ `DESIGN.webportal.md` (หรือ `template.php` รุ่นใหม่ 2 ธ.ค. 2569) ระบบแยก repo เริ่มจาก `starter.html` หรือ `php/layout/` ใน Design Kit ห้าม copy `template.php` รุ่นเก่า
 15. **element ที่ซ่อน/แสดงด้วย attribute `hidden` ห้ามมี class ที่ตั้ง `display`** (`flex`, `grid`, `block`, `inline-flex` …) บนตัวมันเอง เพราะ class ชนะ `[hidden]` ของ browser แล้วจะไม่หาย ให้ย้าย class ไปไว้ที่ลูกข้างใน (`portal.css` v1.3 กันไว้ให้อีกชั้น แต่ markup ต้องถูกตั้งแต่แรก) ถ้าสลับด้วย class ให้ใช้คู่ `hidden` ↔ `flex` แบบ modal ข้อ 4.9
+    - **ปุ่มที่ JS ซ่อนด้วย `hidden`** (v1.4): ปุ่มข้อความล้วน ตัด `flex items-center gap-2` ออก (`<button>` จัดข้อความกึ่งกลางแนวตั้งเองใน `h-10`) ปุ่มที่มีไอคอน ห่อเนื้อหาด้วย `<span class="flex items-center gap-2">…</span>` แล้ว class อื่นของปุ่มคงเดิม
 
 ---
 
@@ -252,6 +253,7 @@ JS: `v.toLocaleString('th-TH')` สำหรับตัวเต็ม, `new Da
 **Layout:**
 - ระบบ PHP ใช้ `php/layout/{head,sidebar,header,footer}.php` ตั้งค่าผ่านตัวแปร (ดู `php/page-example.php`) `$asset_base` คือ path จากหน้าไปโฟลเดอร์ที่มี `assets/` เช่น `'.'`, `'..'` หรือ `'/all_report'`
   - ตัวแปรเสริม (v1.2): `$html_lang` (`'th'` / `'en'` ข้อความของ layout เปลี่ยนตามให้เอง หรือทับบางคำด้วย `$kit_text`), `$extra_head` (HTML `<link>`/`<meta>` เพิ่มใน `<head>`), `$header_right` (เมนูขวาของ header ข้อ 3.1b), `$asset_dir` (path บนดิสก์ ปกติไม่ต้องใส่)
+  - ตัวแปรเสริม (v1.4): `$sidebar_collapsible` (true = sidebar พับเป็นแถบไอคอนได้ ข้อ 3.1), `$header_sticky` (false = header ไม่ติดด้านบน ข้อ 3.1b), `$confirm_leave` (true หรือข้อความ = ถามก่อนกด "กลับ Webportal" ข้อ 3.0c)
   - layout ต่อ `?v=<เวลาแก้ไฟล์>` ท้าย `tailwind.css` / `portal.css` / `app.css` / `portal-ui.js` ให้เอง (cache-busting) build หรืออัปเดต kit แล้ว browser โหลดไฟล์ใหม่ทันที
   - ตัวแปรภายใน layout ขึ้นต้นด้วย `$kit_` ทั้งหมด หน้า**ห้าม**ตั้งชื่อตัวแปรขึ้นต้นด้วย `$kit_` (ตัวแปรอื่น เช่น `$h`, `$m` ใช้ได้ตามปกติ)
   - เมนู active: เทียบชื่อไฟล์จาก URL ให้เอง URL ที่ลงท้าย `/` (เช่น `/all_report/`) ถือเป็น `index.php` ถ้าระบบใช้ router ให้ส่ง `$current_menu` เอง
@@ -271,6 +273,8 @@ JS: `v.toLocaleString('th-TH')` สำหรับตัวเต็ม, `new Da
 3. **group เมนูของระบบ** ค่าเริ่มต้น 1 group ชื่อ + ไอคอนของระบบ ทุกเมนู (รวม "ตั้งค่า") อยู่ใน group นี้ 🎛 ระบบที่มีหน้าเยอะ (ประมาณ 8 หน้าขึ้นไป) แบ่งเป็น **หลาย group** ได้ เช่น รายงาน / ข้อมูลหลัก / ตั้งค่า (`php/layout/sidebar.php` ส่ง `$app_menu` แบบมี `items` ดูหัวไฟล์) group ที่มีหน้าปัจจุบันเปิดอยู่ (`bg-primary text-white` + ลูกศรหมุน 180°) group อื่นปิด (หน้าตาแบบเมนูหลักข้อ 3.1) ถ้าไม่มี group ไหนมีหน้าปัจจุบันให้เปิด group แรก เมนูย่อย active ใช้ `bg-primary/10 text-primary dark:text-white font-semibold` + `aria-current="page"`
 4. **ออกจากระบบ** (ถ้าระบบมี logout ของตัวเอง)
 5. **กล่องผู้ใช้** ล่างสุด ถ้าไม่รู้ชื่อผู้ใช้ให้ซ่อนทั้งกล่อง
+
+**ถามก่อนกลับ Webportal (🎛 v1.4):** ระบบที่มีฟอร์มยาว ติด `data-confirm-leave` (หรือ `data-confirm-leave="ข้อความ"`) ที่ลิงก์ (PHP: `$confirm_leave = true`) `portal-ui.js` จะถามด้วย `confirmDialog()` ก่อนไป คลิกกลาง / Ctrl / Meta / Shift / Alt + คลิก เปิดแท็บใหม่โดยไม่ถาม ค่าเริ่มต้น**ไม่ถาม** (ไม่อย่างนั้นทุกหน้าของทุกระบบจะถามทุกครั้ง) ใช้กับลิงก์อื่นได้ด้วย (`data-confirm-title`, `data-confirm-ok` ปรับหัวข้อ / ปุ่ม)
 
 ปุ่ม group ใช้ `onclick="toggleSubmenu(this)"` จาก `portal-ui.js` (ไม่ต้องเขียน toggle ต่อ group)
 
@@ -292,10 +296,29 @@ JS: `v.toLocaleString('th-TH')` สำหรับตัวเต็ม, `new Da
 - ลิงก์ระบบภายนอก: `target="_blank"` + ไอคอน `open_in_new` ท้ายเมนู
 - เมนูเฉพาะ dev: `text-amber-600` + ป้าย `DEV` (`text-xs font-bold px-1.5 py-0.5 rounded bg-amber-400/80 text-amber-900`)
 - avatar: ไม่มีรูปใช้วงกลม `size-9 rounded-full bg-neutral-100 dark:bg-white/10` + ไอคอน `person`
+- **count chip ท้ายเมนู (v1.4):** `ml-auto px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-white/10 text-primary/70 dark:text-white/70 text-xs font-semibold tabular-nums` (หน้าตาเดียวกับ count chip ข้อ 4.7) **ห้ามใช้ `bg-primary text-white`** เพราะ `portal.css` ทับ `#sidebar-drawer .bg-primary.text-white` เป็นเทาอ่อน PHP: ใส่ `'count' => 2` ในรายการของ `$app_menu` (0 / ว่าง = ไม่แสดง)
+
+**พับเป็นแถบไอคอน (🎛 v1.4, desktop เท่านั้น)** ตอนกางหน้าตาเหมือนเดิม 100% ระบบเลือกเปิดเองได้ (PHP: `$sidebar_collapsible = true` ตั้งก่อน include `head.php` / `sidebar.php` · HTML: ใช้ปุ่ม + script ใน `starter.html`) ค่าเริ่มต้นของ PHP ปิด
+
+| ส่วน | ตอนพับ (52px) |
+|---|---|
+| brand | โลโก้อย่างเดียว ชี้ / Tab แล้วโลโก้จางและปุ่ม `left_panel_open` ขึ้นแทน (ตอนกาง ปุ่ม `left_panel_close` อยู่ขวาของโลโก้ ไม่ใช่ใน header) |
+| กลับ Webportal / ออกจากระบบ | ไอคอน 20px ในปุ่ม 36×36 |
+| group | ซ่อนหัว group เมนูย่อยทุก group เรียงเป็นไอคอน คั่น group ด้วยเส้น |
+| count chip | จุด 8px มุมขวาบนของไอคอน (ตัวเลขอยู่ในป้ายชื่อ) |
+| ชื่อเมนู | ซ่อนแบบ sr-only (screen reader ยังอ่านได้) + ป้ายชื่อด้านขวาตอนชี้ / Tab |
+| กล่องผู้ใช้ | รูป 32px อย่างเดียว |
+
+- markup ใช้ class ตัวจับ `portal-nav-*` + `data-nav-tip="ชื่อเมนู"` (มีใน `sidebar.php` / `starter.html` แล้ว) กฎอยู่ใต้ `html.portal-nav-collapsed` ใน `portal.css` ภายใน `@media (min-width:1024px)` มือถือใช้ drawer เดิม
+- `toggleSidebarCollapse()` ใน `portal-ui.js` สลับ class จำค่าใน `localStorage` (`portalNavCollapsed`) และ sync `aria-expanded` / ไอคอน / ป้ายชื่อของปุ่ม script สั้นใน `<head>` ใส่ class ก่อน paint ไม่ให้กระพริบ
+- ป้ายชื่อตอนพับเป็น element `position:fixed` ที่ `portal-ui.js` สร้าง (ไม่โดน scroll ของ sidebar ตัด) หน้าตาเดียวกับ tooltip ข้อ 4.18
+- ระบบที่มีเมนูย่อยเยอะมาก ตอนพับจะเรียงไอคอนยาว (webportal เองอาจเหมาะกับ flyout มากกว่า ยังไม่กำหนด)
 
 ### 3.1b Header 🔒
 
-🔒 ล็อก: แถบ header ซ้าย ☰ + ชื่อหน้า · 🎛 เลือกได้: เมนูด้านขวา
+🔒 ล็อก: แถบ header ซ้าย ☰ + ชื่อหน้า · 🎛 เลือกได้: เมนูด้านขวา, header ติดด้านบนหรือไม่ (v1.4)
+
+**Header ติดด้านบน (v1.4):** ค่าเริ่มต้นเพิ่ม `sticky top-0 z-30` ที่ `<header>` (เป็นลูกตรงของ `<main class="overflow-y-auto">` จึงใช้ได้) PHP ปิดได้ด้วย `$header_sticky = false` ลำดับ z-index ของ layout: header **30** · overlay ของ drawer **40** · drawer / modal / confirm / toast **50** · tooltip **60** (popover อยู่ top layer อยู่แล้ว) ห้ามตั้ง z-index ของ component ในหน้าให้สูงกว่า 30 โดยไม่จำเป็น
 
 `<header class="flex items-center justify-between px-4 lg:px-8 py-3 lg:py-4 bg-[#fafafa] dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">`
 
@@ -758,6 +781,8 @@ const ramp = (n, hex = css('--s1')) => {
 </span>
 ```
 CSS อยู่ใน `portal.css` แสดงทั้งตอน hover และ focus (คีย์บอร์ด) ด้านบนเป็นค่าเริ่มต้น เพิ่ม class `tip-below` ให้แสดงด้านล่าง ใช้กับคำอธิบายสั้น (ไม่เกิน 2 บรรทัด) ห้ามซ่อนข้อมูลสำคัญไว้ใน tooltip อย่างเดียว
+- **ทิศทาง (v1.4):** ค่าเริ่มต้นด้านบน · `tip-below` ด้านล่าง · `tip-right` ด้านขวา
+- ใช้กับ `<a>` / `<button>` ได้ (ใส่ `cursor-pointer` เอง): `display` / `cursor` ของ `.portal-tip` มี specificity 0 จึงถูก utility บน element เดียวกันทับได้
 
 ### 4.19 Skeleton loading 🔒
 

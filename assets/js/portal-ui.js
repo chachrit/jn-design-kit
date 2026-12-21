@@ -1,11 +1,13 @@
 /*!
  * portal-ui.js — JS กลางของ Webportal Design Kit
- * เวอร์ชัน 1.3 (9 ธ.ค. 2569) · ห้ามแก้ในระบบลูก (แก้ที่ต้นฉบับแล้วแจกใหม่)
+ * เวอร์ชัน 1.4 (21 ธ.ค. 2569) · ห้ามแก้ในระบบลูก (แก้ที่ต้นฉบับแล้วแจกใหม่)
  * โหลดท้าย <body>:  <script src="assets/js/portal-ui.js"></script>
  *
  * มีให้: toggleSubmenu(btn), openMobileSidebar(), closeMobileSidebar(),
  *        openModal(id), closeModal(id), confirmDialog({...}), showToast(msg, icon, cls),
  *        portalReducedMotion(), countUp(el, to, {...})  (v1.3 ข้อ 2.6)
+ *        toggleSidebarCollapse()  พับ/กาง sidebar เป็นแถบไอคอน + ป้ายชื่อเมนู (v1.4 ข้อ 3.1)
+ *        <a data-confirm-leave>   ถามยืนยันก่อนออกจากหน้า (v1.4 ข้อ 3.0c)
  */
 (function () {
   'use strict';
@@ -70,6 +72,81 @@
       s.classList.add('hidden');
       s.classList.remove('flex');
     }
+  });
+
+  /* ───────── Sidebar พับเป็นแถบไอคอน (v1.4) ───────── */
+  // ปุ่ม: <button class="portal-nav-toggle" onclick="toggleSidebarCollapse()" data-label-collapse="พับเมนู" data-label-expand="กางเมนู">
+  // class html.portal-nav-collapsed ใส่ก่อน paint โดย script ใน <head> (php/layout/head.php) ที่นี่แค่สลับ + จำค่า + sync ปุ่ม
+  var NAV_KEY = 'portalNavCollapsed';
+  var root = document.documentElement;
+  function syncNavToggle() {
+    var collapsed = root.classList.contains('portal-nav-collapsed');
+    document.querySelectorAll('.portal-nav-toggle').forEach(function (b) {
+      var label = b.getAttribute(collapsed ? 'data-label-expand' : 'data-label-collapse') || '';
+      b.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      if (label) { b.setAttribute('aria-label', label); b.setAttribute('data-nav-tip', label); }
+      var ic = b.querySelector('.material-symbols-outlined');
+      if (ic) ic.textContent = collapsed ? 'left_panel_open' : 'left_panel_close';
+    });
+  }
+  window.toggleSidebarCollapse = function () {
+    var collapsed = root.classList.toggle('portal-nav-collapsed');
+    try { localStorage.setItem(NAV_KEY, collapsed ? '1' : '0'); } catch (e) {}
+    hideNavTip();
+    syncNavToggle();
+  };
+  syncNavToggle();
+
+  // ป้ายชื่อเมนูตอนพับ (ชี้ / Tab): position:fixed จึงไม่โดน overflow ของ sidebar ตัด
+  var navTip = null;
+  function hideNavTip() { if (navTip) navTip.style.display = 'none'; }
+  function showNavTip(el) {
+    if (!root.classList.contains('portal-nav-collapsed') || window.innerWidth < 1024) return;
+    var text = el.getAttribute('data-nav-tip');
+    if (!text) return;
+    if (!navTip) {
+      navTip = document.createElement('div');
+      navTip.className = 'portal-nav-tip';
+      navTip.setAttribute('aria-hidden', 'true');   // ชื่อเมนูอ่านจากตัวเมนูอยู่แล้ว
+      document.body.appendChild(navTip);
+    }
+    var r = el.getBoundingClientRect();
+    navTip.textContent = text;
+    navTip.style.left = (r.right + 12) + 'px';
+    navTip.style.top = (r.top + r.height / 2) + 'px';
+    navTip.style.display = 'block';
+  }
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest ? e.target.closest('#sidebar-drawer [data-nav-tip]') : null;
+    if (el) showNavTip(el);
+  });
+  document.addEventListener('mouseout', function (e) {
+    if (e.target.closest && e.target.closest('#sidebar-drawer [data-nav-tip]')) hideNavTip();
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = e.target.closest ? e.target.closest('#sidebar-drawer [data-nav-tip]') : null;
+    if (el && e.target.matches(':focus-visible')) showNavTip(el);
+  });
+  document.addEventListener('focusout', hideNavTip);
+  document.addEventListener('scroll', hideNavTip, true);
+
+  // ถามยืนยันก่อนออกจากหน้า: <a href="…" data-confirm-leave> หรือ data-confirm-leave="ข้อความ" (+ data-confirm-title)
+  // คลิกกลาง / Ctrl / Meta / Shift / Alt + คลิก = เปิดแท็บใหม่ตามปกติ ไม่ถาม
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-confirm-leave]') : null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var en = /^en/i.test(root.lang || '');
+    window.confirmDialog({
+      title: a.getAttribute('data-confirm-title') || (en ? 'Leave this page?' : 'ออกจากหน้านี้?'),
+      text: a.getAttribute('data-confirm-leave') || (en ? 'Unsaved changes on this page will be lost.' : 'ข้อมูลที่ยังไม่ได้บันทึกในหน้านี้จะหายไป'),
+      okText: a.getAttribute('data-confirm-ok') || (en ? 'Leave' : 'ออกจากหน้านี้'),
+      danger: false,
+      icon: 'logout'
+    }).then(function (ok) {
+      if (!ok) return;
+      if (a.target && a.target !== '_self') window.open(a.href, a.target); else window.location.href = a.href;
+    });
   });
 
   /* ───────── Modal ───────── */

@@ -1,4 +1,4 @@
-# Webportal Design Kit v1.3 (9 ธ.ค. 2569)
+# Webportal Design Kit v1.4 (21 ธ.ค. 2569)
 
 ชุดเริ่มต้นสำหรับทำระบบใหม่ หรือปรับระบบเดิม ให้หน้าตาเหมือน Webportal · ดูการเปลี่ยนแปลงใน `CHANGELOG.md`
 

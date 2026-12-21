@@ -22,6 +22,10 @@ $logout_url = null;          // ใส่ถ้าระบบมีหน้า
 //     ['label' => 'รายงาน', 'icon' => 'bar_chart', 'items' => [['label' => 'ภาพรวม', 'icon' => 'dashboard', 'href' => 'index.php'], ...]],
 //     ['label' => 'ตั้งค่า', 'icon' => 'settings',  'items' => [['label' => 'ผู้ใช้', 'icon' => 'group', 'href' => 'users.php']]],
 // ];
+// v1.4: $sidebar_collapsible = true;   // sidebar พับเป็นแถบไอคอนบน desktop (ตั้งก่อน include head.php)
+//       $header_sticky = false;        // header ไม่ติดด้านบน (ค่าเริ่มต้นติด)
+//       $confirm_leave = true;         // ถามก่อนกด "กลับ Webportal" (หน้าฟอร์มยาว) หรือใส่ข้อความเอง
+//       รายการเมนูใส่ 'count' => 2 ได้ (ตัวเลขท้ายเมนู)
 // $asset_dir  = __DIR__ . '/..';   // path บนดิสก์ของโฟลเดอร์ที่มี assets/ (ปกติไม่ต้องใส่ คำนวณจาก $asset_base ให้)
 // ตัวแปรของ layout ขึ้นต้นด้วย $kit_ — หน้าอย่าตั้งชื่อตัวแปรขึ้นต้นด้วย $kit_
 

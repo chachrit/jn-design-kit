@@ -23,7 +23,8 @@ SPECIAL = ':/[]#.()%,!&>+~=*\'"'
 
 
 def esc(c):
-    return ''.join(B + ch if ch in SPECIAL else ch for ch in c)
+    # Tailwind escape comma ใน arbitrary value เป็น \2c (แล้วตามด้วยช่องว่าง) ไม่ใช่ \,
+    return ''.join(B + '2c ' if ch == ',' else B + ch if ch in SPECIAL else ch for ch in c)
 
 
 IGNORE = {'material-symbols-outlined', 'open', 'light', 'dark', 'sidebar-open', 'submenu-icon', 'group'}

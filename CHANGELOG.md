@@ -1,5 +1,28 @@
 # CHANGELOG — Webportal Design Kit
 
+## 1.4 — 21 ธ.ค. 2569
+ตาม feedback **"Feedback ต่อ Webportal Design Kit — รอบที่ 4 (IQC Portal)"** ในไฟล์ `KIT-FEEDBACK-2569-12-21.md` ข้อ #60–68 (**#69–70 ฟอนต์ self-host / subset ของ Material Symbols ยังไม่ทำ** แยกเป็นรอบถัดไป เพราะต้องเพิ่มไฟล์ฟอนต์ + README)
+
+**ฟีเจอร์ layout (🎛 เลือกเปิดได้ ระบบเดิมไม่ต้องแก้)**
+- #60 + #61 sidebar พับเป็นแถบไอคอน 52px บน desktop · ปุ่มพับอยู่ใน sidebar (ขวาของโลโก้, ตอนพับวางทับโลโก้) · `portal.css` กฎใต้ `html.portal-nav-collapsed` · `portal-ui.js` `toggleSidebarCollapse()` + localStorage `portalNavCollapsed` + ป้ายชื่อเมนู · PHP `$sidebar_collapsible = true` (ค่าเริ่มต้นปิด) · `starter.html` เปิดไว้ให้ · DESIGN.md 3.1
+- #62 `.portal-tip.tip-right` · `display` / `cursor` ของ `.portal-tip` ใช้ `:where()` (specificity 0) ให้ utility ทับได้ ใช้กับ `<a>` / `<button>` ได้ · DESIGN.md 4.18
+- #64 `data-confirm-leave` ใน `portal-ui.js` ถามก่อนออกจากหน้า (คลิกกลาง / Ctrl / Shift ไม่ถาม) · PHP `$confirm_leave` ที่ลิงก์กลับ Webportal **ค่าเริ่มต้นไม่ถาม** (ต่างจากข้อเสนอเดิมที่ให้ถามทุกหน้า) · DESIGN.md 3.0c
+- #65 count chip ท้ายเมนู: `$app_menu` รับ `'count'` · DESIGN.md 3.1
+
+**ค่าเริ่มต้นที่เปลี่ยน (ผู้ใช้เห็น)**
+- #63 header ติดด้านบน `sticky top-0 z-30` ทุกระบบที่อัป layout ปิดได้ด้วย `$header_sticky = false` (PHP) หรือเอา class ออก (HTML) · ลำดับ z-index ของ layout บันทึกใน DESIGN.md 3.1b
+
+**บั๊ก / เอกสาร**
+- #66 `tools/check-classes.py` แปลง `,` เป็น `\2c ` ก่อนค้น arbitrary value เช่น `grid-cols-[auto_minmax(0,1fr)]` ไม่ถูกรายงานว่า "ไม่พบ" อีก
+- #67 DESIGN.md 0.2 กฎ 15 เพิ่มวิธีทำปุ่มที่ซ่อนด้วย `hidden` (ตัด `flex` ออกจากปุ่มข้อความล้วน / ห่อด้วย `<span>`) ไม่ใช้ `leading-10` ตามข้อเสนอ เพราะ class นี้ไม่มีใน `tailwind.css`
+- #68 `tailwind/tailwind.config.js` ใช้ `content: { relative: true, files: [...] }` path คิดจากตำแหน่งไฟล์ config เสมอ (Tailwind 3.4.19 รองรับ)
+
+**ผลกระทบกับระบบที่ใช้อยู่**
+- เขียนทับ `portal.css` / `portal-ui.js` / `php/layout/*` ตามปกติ: หน้าตาเปลี่ยนเฉพาะ header ที่ติดด้านบน (ข้างบน) sidebar ยังกาง 288px เหมือนเดิมจนกว่าจะตั้ง `$sidebar_collapsible`
+- ระบบที่ copy sidebar / header ไปแก้เอง (ไม่ใช้ `php/layout/`) ไม่ได้ฟีเจอร์ใหม่ ต้องรวม class ตัวจับ `portal-nav-*` เองตาม `starter.html`
+- `$kit_text` มี key ใหม่ `collapse_menu`, `expand_menu`, `leave_title`, `leave_text`, `leave_ok`
+- ไม่ได้ build `tailwind.css` ใหม่ (class ใหม่ทุกตัวมีอยู่แล้ว กฎของ sidebar พับเขียนใน `portal.css`)
+
 ## 1.3 — 9 ธ.ค. 2569
 ตาม feedback **"Feedback ต่อ Webportal Design Kit — รอบที่ 3"** ในไฟล์ `KIT-FEEDBACK-2569-12-09.md` ข้อ #41, #43–59 (#42 ผู้เสนอถอนแล้ว · ส่วนที่ 0 ของไฟล์ = ข้อค้างรอบ 2 #31–40 ซึ่งแก้แล้วใน 1.2)
 ทีม Webportal ตอบคำถาม 3 ข้อท้ายไฟล์: **รับ** หลัก "ล็อกหน้าตา ปล่อยวิธีทำ" · **ได้** sidebar หลาย group · **แยก** DESIGN.md

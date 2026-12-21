@@ -2,12 +2,16 @@
 // แก้ได้เฉพาะ content ให้ครอบไฟล์ของระบบคุณ แล้วรัน: npm install && npm run build
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    '../DESIGN.md',                 // ให้ทุก class ใน DESIGN.md ถูกสร้างเสมอ
-    '../DESIGN.webportal.md',       // และใน DESIGN.webportal.md (v1.3)
-    '../**/*.{html,php,js,vue,jsx,tsx}',  // แก้ให้ตรงกับไฟล์ของระบบคุณ
-    '!../**/node_modules/**',
-  ],
+  // relative: true = path ใน files คิดจากตำแหน่งไฟล์ config นี้เสมอ (ไม่ใช่ cwd) build จาก root หรือจาก tailwind/ ได้ผลเหมือนกัน
+  content: {
+    relative: true,
+    files: [
+      '../DESIGN.md',                 // ให้ทุก class ใน DESIGN.md ถูกสร้างเสมอ
+      '../DESIGN.webportal.md',       // และใน DESIGN.webportal.md
+      '../**/*.{html,php,js,vue,jsx,tsx}',  // แก้ให้ตรงกับไฟล์ของระบบคุณ
+      '!../**/node_modules/**',
+    ],
+  },
   darkMode: 'class',
   theme: {
     extend: {

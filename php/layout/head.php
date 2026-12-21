@@ -1,6 +1,6 @@
 <?php
 /**
- * Webportal Design Kit v1.3 — layout/head.php (ระบบลูก)  🔒 ห้ามแก้ markup/class
+ * Webportal Design Kit v1.4 — layout/head.php (ระบบลูก)  🔒 ห้ามแก้ markup/class
  * ตัวแปรที่ใช้:
  *   $page_title  ชื่อหน้า (แสดงใน <title> และ header)
  *   $app_name    ชื่อระบบ
@@ -12,12 +12,14 @@
  *   $extra_css   true = โหลด assets/css/app.css (CSS เฉพาะระบบ ไฟล์เดียว)
  *   $extra_head  HTML เพิ่มใน <head> เช่น <link>/<meta> ช่วง migrate (ต้อง escape ข้อมูลเองก่อนใส่)
  *   $html_lang   ภาษาของหน้า 'th' (ค่าเริ่มต้น) หรือ 'en' — เปลี่ยนข้อความของ layout ให้อัตโนมัติ
+ *   $sidebar_collapsible  (v1.4 🎛) true = sidebar พับเป็นแถบไอคอนบน desktop ได้ (ต้องตั้งก่อน include head.php และ sidebar.php)
+ *                         ค่าเริ่มต้นปิด ระบบเดิมไม่กระทบ จำสถานะใน localStorage ('portalNavCollapsed')
  *   $kit_text    (ไม่บังคับ) ทับข้อความของ layout บางคำ เช่น ['back' => 'Back to Webportal']
- *                key: back, logout, open_menu, close_menu, nav, user_code
+ *                key: back, logout, open_menu, close_menu, nav, user_code, collapse_menu, expand_menu, leave_title, leave_text, leave_ok
  *
  * ตัวแปรภายใน layout ขึ้นต้นด้วย $kit_ ทั้งหมด หน้าไม่ควรตั้งชื่อตัวแปรขึ้นต้นด้วย $kit_
  */
-$kit_version = '1.3';
+$kit_version = '1.4';
 $page_title  = $page_title ?? 'หน้าหลัก';
 $app_name    = $app_name ?? 'ชื่อระบบ';
 $asset_base  = rtrim($asset_base ?? '.', '/');
@@ -31,6 +33,11 @@ $kit_text = array_merge($html_lang === 'en' ? [
     'close_menu' => 'Close menu',
     'nav'        => 'Main menu',
     'user_code'  => 'ID',
+    'collapse_menu' => 'Collapse menu',
+    'expand_menu'   => 'Expand menu',
+    'leave_title'   => 'Leave this page?',
+    'leave_text'    => 'Unsaved changes on this page will be lost.',
+    'leave_ok'      => 'Leave',
 ] : [
     'back'       => 'กลับ Webportal',
     'logout'     => 'ออกจากระบบ',
@@ -38,6 +45,11 @@ $kit_text = array_merge($html_lang === 'en' ? [
     'close_menu' => 'ปิดเมนู',
     'nav'        => 'เมนูหลัก',
     'user_code'  => 'รหัส',
+    'collapse_menu' => 'พับเมนู',
+    'expand_menu'   => 'กางเมนู',
+    'leave_title'   => 'ออกจากหน้านี้?',
+    'leave_text'    => 'ข้อมูลที่ยังไม่ได้บันทึกในหน้านี้จะหายไป',
+    'leave_ok'      => 'ออกจากหน้านี้',
 ], (isset($kit_text) && is_array($kit_text)) ? $kit_text : []);
 
 // cache-busting: ต่อ ?v=<เวลาแก้ไฟล์> ให้ browser โหลดไฟล์ใหม่ทุกครั้งที่ build / อัปเดต kit
@@ -70,6 +82,9 @@ $kit_asset = function ($rel) use ($asset_base, $asset_dir, $kit_version, $kit_h)
 <?php endif; ?>
 <?php if (!empty($use_chart)): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<?php endif; ?>
+<?php if (!empty($sidebar_collapsible)): ?>
+<script>try{if(localStorage.getItem('portalNavCollapsed')==='1')document.documentElement.classList.add('portal-nav-collapsed')}catch(e){}</script>
 <?php endif; ?>
 <?= $extra_head ?? '' ?>
 </head>
