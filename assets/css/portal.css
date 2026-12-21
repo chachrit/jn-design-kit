@@ -1,6 +1,6 @@
 /*!
  * portal.css — CSS กลางของ Webportal Design Kit
- * เวอร์ชัน 1.5 (21 ธ.ค. 2569) · ใช้ร่วมกันทั้ง webportal และระบบลูก ห้ามแก้ในระบบลูก
+ * เวอร์ชัน 1.6 (21 ธ.ค. 2569) · ใช้ร่วมกันทั้ง webportal และระบบลูก ห้ามแก้ในระบบลูก
  * โหลด "หลัง" tailwind.css:
  *   <link href="assets/css/tailwind.css" rel="stylesheet">
  *   <link href="assets/css/portal.css" rel="stylesheet">
@@ -102,7 +102,7 @@ details > summary.list-none::-webkit-details-marker { display: none; }
    html.portal-nav-collapsed ตอนกาง class ตัวจับ portal-nav-* ไม่มีผลใดๆ · มือถือ (< 1024px) ไม่กระทบ */
 @media (min-width: 1024px) {
   html.portal-nav-collapsed #sidebar-drawer { width: 52px; overflow-x: hidden; }
-  html.portal-nav-collapsed #sidebar-drawer .portal-nav-inner { padding: 1.5rem .5rem 1rem; gap: 1rem; }   /* บน 24px เท่าตอนกาง (p-6) โลโก้ไม่ขยับ */
+  html.portal-nav-collapsed #sidebar-drawer .portal-nav-inner { padding: 1.5rem .5rem; gap: 1rem; }   /* บน / ล่าง 24px เท่าตอนกาง (p-6) โลโก้และกล่องผู้ใช้ไม่ขยับ */
   /* ชื่อเมนู: ซ่อนแบบ sr-only (screen reader ยังอ่านได้) */
   html.portal-nav-collapsed #sidebar-drawer .portal-nav-text {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;

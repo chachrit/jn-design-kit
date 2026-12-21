@@ -1,6 +1,6 @@
 /*!
  * portal-ui.js — JS กลางของ Webportal Design Kit
- * เวอร์ชัน 1.5 (21 ธ.ค. 2569) · ห้ามแก้ในระบบลูก (แก้ที่ต้นฉบับแล้วแจกใหม่)
+ * เวอร์ชัน 1.6 (21 ธ.ค. 2569) · ห้ามแก้ในระบบลูก (แก้ที่ต้นฉบับแล้วแจกใหม่)
  * โหลดท้าย <body>:  <script src="assets/js/portal-ui.js"></script>
  *
  * มีให้: toggleSubmenu(btn), openMobileSidebar(), closeMobileSidebar(),

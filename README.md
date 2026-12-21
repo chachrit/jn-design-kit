@@ -1,4 +1,4 @@
-# Webportal Design Kit v1.5 (21 ธ.ค. 2569)
+# Webportal Design Kit v1.6 (21 ธ.ค. 2569)
 
 ชุดเริ่มต้นสำหรับทำระบบใหม่ หรือปรับระบบเดิม ให้หน้าตาเหมือน Webportal · ดูการเปลี่ยนแปลงใน `CHANGELOG.md`
 
@@ -70,11 +70,9 @@ npm run build      # เขียนทับ ../assets/css/tailwind.css
 ```
 **Apache** (`.htaccess` หรือ config): `AddType font/woff2 .woff2`
 
-**ลดขนาดไอคอน (ไม่บังคับ):** ไฟล์ Material Symbols ชุดเต็มคือ ~3.9 MB ครั้งแรกที่เปิด (ยังไม่ cache) ไอคอนอาจว่างชั่วครู่ ลดได้ 2 แบบ (**ยังไม่ได้ทดสอบ** ใน kit นี้):
-- **ดาวน์โหลดจาก Google Fonts เฉพาะไอคอนที่ใช้:** เปิด `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,dashboard,menu` (ชื่อไอคอนเรียงตามตัวอักษร) แล้วดาวน์โหลดไฟล์ woff2 ที่ CSS ชี้ไป
-- **`pyftsubset` (fonttools):** `pyftsubset material-symbols-outlined.woff2 --text="arrow_back dashboard menu" --layout-features='*' --flavor=woff2 --output-file=material-symbols-outlined.subset.woff2`
+**ทำให้ไอคอนโหลดเร็วขึ้น:** `head.php` ใส่ `<link rel="preload">` ของไฟล์ไอคอน (~3.9 MB) ให้เอง เมื่อเปิด `$self_host_fonts` ไฟล์จึงเริ่มโหลดทันทีโดยไม่ต้องรอ CSS ถูกอ่านก่อน (HTML: ใช้บรรทัด preload ใน `starter.html`) ต้องมี `crossorigin` เสมอแม้เป็น origin เดียวกัน ไม่อย่างนั้นเบราว์เซอร์โหลดซ้ำสองรอบ
 
-ข้อควรระวัง: ไอคอนที่ไม่อยู่ในไฟล์ subset จะแสดงเป็นข้อความ ต้องรวมไอคอนของ layout ด้วย (`corporate_fare`, `arrow_back`, `expand_more`, `menu`, `logout`, `person`, `close`, `left_panel_close`, `left_panel_open`) และไอคอนในข้อ 6 ของ `DESIGN.md` เปลี่ยนชื่อไฟล์ใน `fonts.css` ให้ชี้ไฟล์ subset ของระบบเอง (ไฟล์ `fonts.css` ที่แก้เองแล้ว ห้ามเขียนทับตอนอัปเดต kit)
+**ถ้าระบบทำไฟล์ไอคอน subset ของตัวเอง** (ไม่บังคับ kit ไม่แจกไฟล์ subset): อย่าแก้ `assets/css/fonts.css` หรือ `assets/fonts/` ของ kit (ถูกเขียนทับตอนอัปเดต) ให้วางไฟล์ subset ไว้ในโฟลเดอร์ของระบบเอง แล้วประกาศ `@font-face` ชื่อ `'Material Symbols Outlined'` ซ้ำใน `assets/css/app.css` (ไฟล์ของระบบ ไม่ถูกทับ) ชี้ไปไฟล์ subset กฎที่ประกาศทีหลังชนะ ไฟล์เต็มของ kit จึงไม่ถูกโหลด และตั้ง `$preload_icon_font = false` ไม่ให้ preload ไฟล์เต็มโดยเปล่าประโยชน์ ไอคอนที่ไม่อยู่ในไฟล์ subset จะแสดงเป็นข้อความ ต้องรวมไอคอนของ layout ด้วย (`corporate_fare`, `arrow_back`, `expand_more`, `menu`, `logout`, `person`, `close`, `left_panel_close`, `left_panel_open`) และไอคอนในข้อ 6 ของ `DESIGN.md`
 
 ## ผลทดสอบ v1.3
 - ทุก class ใน `DESIGN.md`, `starter.html`, `examples/dashboard.html`, `portal-ui.js` มีใน `tailwind.css` + `portal.css`

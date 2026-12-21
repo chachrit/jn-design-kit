@@ -1,6 +1,6 @@
 # Webportal Design System (DESIGN.md)
 
-> **เวอร์ชัน 1.5 · 21 ธ.ค. 2569** (ดูการเปลี่ยนแปลงใน `CHANGELOG.md` · ต้นฉบับและวิธีเสนอแก้ ข้อ 12)
+> **เวอร์ชัน 1.6 · 21 ธ.ค. 2569** (ดูการเปลี่ยนแปลงใน `CHANGELOG.md` · ต้นฉบับและวิธีเสนอแก้ ข้อ 12)
 
 > ไฟล์กลางสำหรับ dev และ AI (Claude / Copilot / Cursor) ใช้อ่านก่อนสร้างหรือแก้หน้าเว็บที่จะอยู่ใน/เชื่อมกับ **Webportal (CorpPortal – Internal Hub)**
 > เป้าหมาย: ทุกระบบที่ dev แยกกัน ต้องหน้าตาเหมือนเป็นเว็บเดียวกัน
@@ -111,7 +111,7 @@ module.exports = {
 - ฟอนต์: PHP ตั้ง `$self_host_fonts = true` · HTML เปลี่ยน `<link>` Google Fonts สองบรรทัดเป็น `<link href="assets/css/fonts.css" rel="stylesheet"/>` (วางก่อน `tailwind.css`) ไฟล์อยู่ใน `assets/fonts/` (Prompt 300–700 thai + latin ~155 KB, Material Symbols ชุดเต็ม ~3.9 MB) พร้อมไฟล์ license (OFL-1.1 / Apache-2.0)
 - Chart.js: PHP ตั้ง `$chart_src = 'local'` · HTML ใช้ `<script src="assets/js/thirdparty/chart.umd.min.js">` (4.4.1) ระบบที่ self-host เอง **ต้องเป็น 4.4.1** ตรงตัว (ชื่อโฟลเดอร์ `thirdparty` ไม่ใช้ `vendor` / `lib` เพราะ IIS request filtering ของบางระบบซ่อน path นั้น)
 - MIME `.woff2` ของ server: ดู README หัวข้อ "ใช้งานบน server ที่ออกเน็ตไม่ได้"
-- ไอคอนชุดเต็มใหญ่ (~3.9 MB) ครั้งแรกที่เปิด (ยังไม่ cache) ไอคอนอาจว่างชั่วครู่เพราะ `font-display: block` ลดขนาดได้ด้วยการทำ subset เฉพาะไอคอนที่ระบบใช้ (README หัวข้อเดียวกัน)
+- ไอคอนชุดเต็มใหญ่ (~3.9 MB) ครั้งแรกที่เปิด (ยังไม่ cache) ไอคอนอาจว่างชั่วครู่เพราะ `font-display: block` PHP ใส่ `<link rel="preload">` ของไฟล์ไอคอนให้เอง (v1.6, ปิดด้วย `$preload_icon_font = false`) HTML ดูตัวอย่างใน `starter.html`
 
 **Library**
 - 🔒 กราฟใช้ **Chart.js 4.4.1** เท่านั้น (self-host ได้ตามด้านบน), QR ใช้ **qrcodejs 1.0.0**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Webportal Design Kit v1.5 — layout/sidebar.php (sidebar แบบสั้นของระบบลูก, DESIGN.md 3.0c)  🔒 ห้ามแก้ markup/class
+ * Webportal Design Kit v1.6 — layout/sidebar.php (sidebar แบบสั้นของระบบลูก, DESIGN.md 3.0c)  🔒 ห้ามแก้ markup/class
  * ตัวแปรที่ใช้:
  *   $app_name, $app_icon      ชื่อ + ไอคอน Material Symbols ของระบบ
  *   $app_menu                 รายการเมนูใส่ 'count'=>2 ได้ = ตัวเลขท้ายเมนู (chip, v1.4) ตอนพับเป็นจุด

@@ -1,6 +1,6 @@
 <?php
 /**
- * Webportal Design Kit v1.5 — layout/header.php  🔒 ห้ามแก้ markup/class
+ * Webportal Design Kit v1.6 — layout/header.php  🔒 ห้ามแก้ markup/class
  * เปิด <main> + header แล้วเปิด content wrapper ต่อให้
  *   $content_wide  true = max-w-screen-2xl (dashboard หลายกราฟ) ค่าเริ่มต้น max-w-7xl
  *   $chart_scope   true = ใส่ class chart-scope (หน้าที่มีกราฟ)

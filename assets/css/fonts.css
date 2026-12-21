@@ -1,5 +1,5 @@
 /*!
- * fonts.css — ฟอนต์ self-host ของ Webportal Design Kit v1.5 (ทางเลือก 🎛 ใช้แทน Google Fonts)
+ * fonts.css — ฟอนต์ self-host ของ Webportal Design Kit v1.6 (ทางเลือก 🎛 ใช้แทน Google Fonts)
  * ใช้เมื่อ server / เครื่องผู้ใช้ออกอินเทอร์เน็ตไม่ได้ PHP: $self_host_fonts = true · HTML: ดู README หัวข้อ "ใช้งานบน server ที่ออกเน็ตไม่ได้"
  * โหลด "ก่อน" tailwind.css · path ของ url() คิดจากไฟล์นี้ (assets/css/ → ../fonts/)
  * Prompt 300–700 (OFL-1.1, thai + latin ตัด vietnamese / latin-ext ออกเหมือนที่ kit ใช้ภาษาไทย / อังกฤษเป็นหลัก)

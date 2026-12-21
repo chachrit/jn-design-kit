@@ -1,5 +1,18 @@
 # CHANGELOG — Webportal Design Kit
 
+## 1.6 — 21 ธ.ค. 2569
+ตาม feedback **"รอบที่ 6 (IQC Portal) ตอบ v1.5"** ในไฟล์ `KIT-FEEDBACK-2569-12-21-r6.md` (#76–79) · IQC ถอนข้อ #70 (ไม่แจกไฟล์ subset ไอคอน)
+
+- #76 README ไม่ขัดกันเอง: ระบบที่ทำ subset ไอคอนเอง ให้วางไฟล์ไว้ในโฟลเดอร์ของระบบแล้ว override `@font-face` ใน `assets/css/app.css` ไม่แก้ `fonts.css` / `assets/fonts/` ของ kit (ถูกเขียนทับตอนอัปเดต) ลบวิธีทำ subset ที่ยังไม่ได้ทดสอบออก
+- #77 `head.php` ใส่ `<link rel="preload" … crossorigin>` ของไฟล์ไอคอนเมื่อเปิด `$self_host_fonts` (ปิดด้วย `$preload_icon_font = false`) · `starter.html` มีตัวอย่าง · ทดสอบใน Chrome: ไฟล์ถูกดึงครั้งเดียว
+- #78 `portal.css` padding ล่างของ sidebar ตอนพับเป็น 24px เท่าตอนกาง ก้นกล่องผู้ใช้ไม่ขยับ (ตัวกล่องเตี้ยลง 4 px เพราะรูปผู้ใช้ตอนพับเล็กลง 36 → 32px)
+- #79 `assets/js/thirdparty/chart.LICENSE.md` บันทึกที่มา SHA-256 และวิธีตรวจ (ตรวจแล้วตรงกับ `dist/chart.umd.js` ของ `chart.js@4.4.1`) · **เพิ่ม `.gitattributes` `-text` ให้ `assets/js/thirdparty/*` และ `assets/fonts/*`** ไม่ให้ git แปลง line ending เมื่อ clone บน Windows (ไม่อย่างนั้น checksum จะเปลี่ยน)
+- ข้อ #70 ใน CHANGELOG 1.5 ที่เขียนว่า "ยังไม่ทำ" = ถอนข้อแล้ว
+
+**ผลกระทบกับระบบที่ใช้อยู่**
+- ระบบที่เปิด `$self_host_fonts` จะมี preload เพิ่มอัตโนมัติ ถ้าระบบ override ไอคอนด้วย subset ของตัวเอง ให้ตั้ง `$preload_icon_font = false`
+- ไม่มีผลกับระบบที่ใช้ CDN
+
 ## 1.5 — 21 ธ.ค. 2569
 ตาม feedback **"รอบที่ 5 (IQC Portal) ตอบ v1.4"** ในไฟล์ `KIT-FEEDBACK-2569-12-21-r5.md` (#71–75) และข้อ #69–70 ที่ค้างจากรอบ 4
 

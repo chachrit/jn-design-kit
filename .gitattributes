@@ -3,3 +3,7 @@
 
 # ไฟล์ build แล้ว ไม่ต้องดู diff ทีละบรรทัด
 assets/css/tailwind.css -diff linguist-generated
+
+# ไฟล์ของ third party / ฟอนต์ ห้ามแปลง line ending (checksum ต้องคงเดิม ดู assets/js/thirdparty/chart.LICENSE.md)
+assets/js/thirdparty/* -text
+assets/fonts/* -text

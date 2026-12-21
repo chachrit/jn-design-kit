@@ -1,6 +1,6 @@
 <?php
 /**
- * Webportal Design Kit v1.5 — layout/head.php (ระบบลูก)  🔒 ห้ามแก้ markup/class
+ * Webportal Design Kit v1.6 — layout/head.php (ระบบลูก)  🔒 ห้ามแก้ markup/class
  * ตัวแปรที่ใช้:
  *   $page_title  ชื่อหน้า (แสดงใน <title> และ header)
  *   $app_name    ชื่อระบบ
@@ -9,6 +9,8 @@
  *   $asset_dir   (ไม่บังคับ) path บนดิสก์ของโฟลเดอร์ที่มี assets/ ใช้ทำ cache-busting ?v=<filemtime>
  *                ไม่ใส่ = คำนวณจาก $asset_base ให้เอง (ถ้าหาไฟล์ไม่เจอจะใช้เลขเวอร์ชัน kit แทน)
  *   $use_chart   true = โหลด Chart.js 4.4.1
+ *   $preload_icon_font  (v1.6 🎛) false = ไม่ preload ฟอนต์ไอคอน ใช้เมื่อระบบ override ด้วยไฟล์ subset ของตัวเอง (ดู README)
+ *                ค่าเริ่มต้น true เมื่อ $self_host_fonts เปิด
  *   $chart_src   (v1.5 🎛) 'local' = ใช้ไฟล์ของ kit (assets/js/thirdparty/chart.umd.min.js, 4.4.1) หรือใส่ path / URL เอง
  *                (ต้องเป็น Chart.js 4.4.1) ค่าเริ่มต้น = CDN jsdelivr ใช้เมื่อ $use_chart เป็น true เท่านั้น
  *   $self_host_fonts  (v1.5 🎛) true = โหลดฟอนต์ Prompt + Material Symbols จาก assets/fonts/ (assets/css/fonts.css)
@@ -23,7 +25,7 @@
  *
  * ตัวแปรภายใน layout ขึ้นต้นด้วย $kit_ ทั้งหมด หน้าไม่ควรตั้งชื่อตัวแปรขึ้นต้นด้วย $kit_
  */
-$kit_version = '1.5';
+$kit_version = '1.6';
 $page_title  = $page_title ?? 'หน้าหลัก';
 $app_name    = $app_name ?? 'ชื่อระบบ';
 $asset_base  = rtrim($asset_base ?? '.', '/');
@@ -78,6 +80,9 @@ $kit_asset = function ($rel) use ($asset_base, $asset_dir, $kit_version, $kit_h)
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title><?= $kit_h($page_title) ?> - <?= $kit_h($app_name) ?></title>
 <?php if (!empty($self_host_fonts)): ?>
+<?php if (($preload_icon_font ?? true) !== false): ?>
+<link rel="preload" href="<?= $kit_h($asset_base . '/assets/fonts/material-symbols-outlined.woff2') ?>" as="font" type="font/woff2" crossorigin/>
+<?php endif; ?>
 <link href="<?= $kit_asset('assets/css/fonts.css') ?>" rel="stylesheet"/>
 <?php else: ?>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
